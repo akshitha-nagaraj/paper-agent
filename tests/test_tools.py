@@ -1,0 +1,86 @@
+import httpx
+import respx
+
+from app import tools
+from app.config import Settings
+from tests.conftest import ARXIV_ATOM, EMPTY_ATOM
+
+
+def test_normalize_arxiv_id():
+    assert tools.normalize_arxiv_id("http://arxiv.org/abs/2309.06180v2") == "2309.06180"
+    assert tools.normalize_arxiv_id("arXiv:1706.03762v5") == "1706.03762"
+    assert tools.normalize_arxiv_id("2306.14048") == "2306.14048"
+
+
+@respx.mock
+def test_search_arxiv_parses_entries():
+    respx.get(tools.ARXIV_URL).mock(return_value=httpx.Response(200, text=ARXIV_ATOM))
+    out = tools.search_arxiv("paged attention kv cache")
+    assert len(out) == 1
+    p = out[0]
+    assert p["arxiv_id"] == "2309.06180"
+    assert p["title"].endswith("with PagedAttention")  # newline whitespace collapsed
+    assert "\n" not in p["summary"]
+    assert p["authors"] == ["Woosuk Kwon", "Zhuohan Li"]
+    assert p["published"] == "2023-09-12"
+
+
+@respx.mock
+def test_search_arxiv_falls_back_from_and_to_or():
+    route = respx.get(tools.ARXIV_URL).mock(
+        side_effect=[httpx.Response(200, text=EMPTY_ATOM), httpx.Response(200, text=ARXIV_ATOM)]
+    )
+    out = tools.search_arxiv("paged attention kv cache")
+    assert len(out) == 1
+    assert route.call_count == 2
+    first = route.calls[0].request.url.params["search_query"]
+    second = route.calls[1].request.url.params["search_query"]
+    assert " AND " in first and " OR " in second
+
+
+@respx.mock
+def test_search_semantic_scholar_parses_and_sends_key():
+    route = respx.get(tools.S2_URL).mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "data": [
+                    {
+                        "title": "SnapKV",
+                        "year": 2024,
+                        "authors": [{"name": "Yuhong Li"}],
+                        "abstract": "KV cache compression.",
+                        "externalIds": {"ArXiv": "2404.14469"},
+                        "citationCount": 100,
+                        "url": "https://example.org/p",
+                    },
+                    {"title": "No arxiv", "externalIds": None, "authors": None},
+                ]
+            },
+        )
+    )
+    out = tools.search_semantic_scholar("snapkv", api_key="k")
+    assert out[0]["arxiv_id"] == "2404.14469"
+    assert out[1]["arxiv_id"] is None
+    assert route.calls[0].request.headers["x-api-key"] == "k"
+
+
+def test_dispatch_validates_arguments():
+    s = Settings()
+    assert "error" in tools.dispatch("search_arxiv", {}, s)
+    assert "error" in tools.dispatch("search_arxiv", {"query": "   "}, s)
+    assert "unknown tool" in tools.dispatch("nope", {"query": "x"}, s)["error"]
+
+
+@respx.mock
+def test_dispatch_turns_http_failures_into_error_results():
+    respx.get(tools.S2_URL).mock(return_value=httpx.Response(429))
+    out = tools.dispatch("search_semantic_scholar", {"query": "x"}, Settings())
+    assert out == {"error": "search_semantic_scholar failed with HTTP 429"}
+
+
+@respx.mock
+def test_dispatch_clamps_max_results():
+    route = respx.get(tools.ARXIV_URL).mock(return_value=httpx.Response(200, text=ARXIV_ATOM))
+    tools.dispatch("search_arxiv", {"query": "x", "max_results": 999}, Settings())
+    assert route.calls[0].request.url.params["max_results"] == "10"

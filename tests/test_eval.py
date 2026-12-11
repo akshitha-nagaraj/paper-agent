@@ -1,0 +1,65 @@
+import json
+from pathlib import Path
+
+import httpx
+import respx
+
+from app import tools
+from eval.run_eval import evaluate_one, load_dataset, percentile, summarize
+from tests.conftest import ARXIV_ATOM, FakeClient, answer, tool_call
+
+
+def test_dataset_is_well_formed():
+    rows = load_dataset(Path("eval/dataset.jsonl"), None)
+    assert len(rows) >= 10
+    assert len({r["id"] for r in rows}) == len(rows)
+    for r in rows:
+        assert set(r) >= {"id", "question", "expected_arxiv_id", "expected_title"}
+        assert r["expected_title"].split(":")[0].lower() not in r["question"].lower()
+
+
+def test_percentile_nearest_rank():
+    assert percentile([], 50) == 0.0
+    assert percentile([1, 2, 3, 4], 50) == 2
+    assert percentile([1, 2, 3, 4], 95) == 4
+
+
+@respx.mock
+def test_evaluate_one_separates_retrieval_from_citation(settings):
+    respx.get(tools.ARXIV_URL).mock(return_value=httpx.Response(200, text=ARXIV_ATOM))
+    # Search surfaces the right paper but the model cites a different one:
+    # retrieval hit, citation miss. That split is what tells you where the failure is.
+    client = FakeClient(
+        [tool_call("search_arxiv", json.dumps({"query": "x"})), answer("It is [arXiv:1706.03762].")]
+    )
+    row = {"id": "q", "question": "?", "expected_arxiv_id": "2309.06180"}
+    rec = evaluate_one(row, client, settings)
+    assert rec["retrieval_hit"] is True
+    assert rec["citation_hit"] is False
+    assert rec["cited"] == ["1706.03762"]
+
+
+def test_evaluate_one_records_errors_instead_of_raising(settings):
+    class Boom:
+        class chat:
+            class completions:
+                @staticmethod
+                def create(**kw):
+                    raise RuntimeError("backend down")
+
+    rec = evaluate_one({"id": "q", "question": "?", "expected_arxiv_id": "x"}, Boom, settings)
+    assert rec["error"].startswith("RuntimeError")
+
+
+def test_summarize():
+    recs = [
+        {"retrieval_hit": True, "citation_hit": True, "steps": 2, "n_tool_calls": 1,
+         "latency_s": 1.0, "prompt_tokens": 10, "completion_tokens": 5, "stopped_reason": "answered"},
+        {"retrieval_hit": True, "citation_hit": False, "steps": 4, "n_tool_calls": 3,
+         "latency_s": 3.0, "prompt_tokens": 20, "completion_tokens": 7, "stopped_reason": "max_steps"},
+        {"id": "x", "error": "boom"},
+    ]
+    s = summarize(recs, 5.0)
+    assert s["n"] == 3 and s["errors"] == 1
+    assert s["retrieval_hit_rate"] == 1.0 and s["citation_hit_rate"] == 0.5
+    assert s["max_steps_hit"] == 1 and s["prompt_tokens"] == 30
