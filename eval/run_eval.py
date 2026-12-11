@@ -56,6 +56,7 @@ def evaluate_one(row: dict, client, settings: Settings, tool_runner=dispatch) ->
         "cited": res.cited_arxiv_ids,
         # Cited IDs that no tool result contained: invented, or recalled from training data.
         "cited_not_retrieved": unretrieved,
+        "answer": res.answer,  # kept so every score can be checked by reading the answer
     }
 
 
