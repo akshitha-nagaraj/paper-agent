@@ -88,13 +88,15 @@ def _assistant_message(msg: Any, calls: list[Any]) -> dict[str, Any]:
     }
 
 
-def _chat(client: Any, settings: Settings, messages: list[dict], usage: dict[str, int], tool_choice: str):
+def _chat(client: Any, settings: Settings, messages: list[dict], usage: dict[str, int], allow_tools: bool):
+    # The forced final answer sends no tools at all instead of tool_choice="none": Ollama ignores
+    # tool_choice and kept returning a tool call with empty text (checked with qwen2.5:7b-instruct).
+    tool_args = {"tools": TOOL_SCHEMAS, "tool_choice": "auto"} if allow_tools else {}
     resp = client.chat.completions.create(
         model=settings.llm_model,
         messages=messages,
-        tools=TOOL_SCHEMAS,
-        tool_choice=tool_choice,
         temperature=settings.temperature,
+        **tool_args,
     )
     u = getattr(resp, "usage", None)
     if u is not None:
@@ -153,7 +155,7 @@ def run_agent(
 
     for step in range(1, settings.max_steps + 1):
         steps += 1
-        msg = _chat(client, settings, messages, usage, "auto")
+        msg = _chat(client, settings, messages, usage, allow_tools=True)
         calls = getattr(msg, "tool_calls", None) or []
         if not calls:
             answer = msg.content or ""
@@ -182,7 +184,7 @@ def run_agent(
                 "content": "Tool budget exhausted. Answer now using only what you have already retrieved.",
             }
         )
-        msg = _chat(client, settings, messages, usage, "none")
+        msg = _chat(client, settings, messages, usage, allow_tools=False)
         answer = msg.content or ""
 
     cited = list(dict.fromkeys(m.group(1) for m in _CITED.finditer(answer)))

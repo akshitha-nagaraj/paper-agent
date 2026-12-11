@@ -41,6 +41,7 @@ def evaluate_one(row: dict, client, settings: Settings, tool_runner=dispatch) ->
     except Exception as e:  # keep the run going; errors are counted, not hidden
         return {"id": row["id"], "error": f"{type(e).__name__}: {e}"}
     exp = row["expected_arxiv_id"]
+    unretrieved = [c for c in res.cited_arxiv_ids if c not in res.retrieved_arxiv_ids]
     return {
         "id": row["id"],
         "expected": exp,
@@ -53,6 +54,8 @@ def evaluate_one(row: dict, client, settings: Settings, tool_runner=dispatch) ->
         "completion_tokens": res.usage["completion_tokens"],
         "stopped_reason": res.stopped_reason,
         "cited": res.cited_arxiv_ids,
+        # Cited IDs that no tool result contained: invented, or recalled from training data.
+        "cited_not_retrieved": unretrieved,
     }
 
 
@@ -60,11 +63,19 @@ def summarize(records: list[dict], wall_s: float) -> dict:
     ok = [r for r in records if "error" not in r]
     n = len(records)
     lat = [r["latency_s"] for r in ok]
+    cited = sum(len(r.get("cited", [])) for r in ok)
     return {
         "n": n,
         "errors": n - len(ok),
-        "retrieval_hit_rate": round(sum(r["retrieval_hit"] for r in ok) / max(1, len(ok)), 3),
-        "citation_hit_rate": round(sum(r["citation_hit"] for r in ok) / max(1, len(ok)), 3),
+        # Over all questions: a question that crashed counts as a miss, not as absent.
+        "retrieval_hits": sum(r["retrieval_hit"] for r in ok),
+        "citation_hits": sum(r["citation_hit"] for r in ok),
+        "retrieval_hit_rate": round(sum(r["retrieval_hit"] for r in ok) / max(1, n), 3),
+        "citation_hit_rate": round(sum(r["citation_hit"] for r in ok) / max(1, n), 3),
+        # Share of all citations that some tool result actually returned.
+        "citation_grounded_rate": round(
+            (cited - sum(len(r.get("cited_not_retrieved", [])) for r in ok)) / cited, 3) if cited else None,
+        "answers_citing_unretrieved": sum(bool(r.get("cited_not_retrieved")) for r in ok),
         "mean_steps": round(sum(r["steps"] for r in ok) / max(1, len(ok)), 2),
         "mean_tool_calls": round(sum(r["n_tool_calls"] for r in ok) / max(1, len(ok)), 2),
         "latency_p50_s": round(percentile(lat, 50), 3),
@@ -93,8 +104,10 @@ def to_markdown(tag: str, settings: Settings, concurrency: int, s: dict, cache: 
             "| metric | value |",
             "|---|---|",
             f"| questions (errors) | {s['n']} ({s['errors']}) |",
-            f"| retrieval hit rate | {s['retrieval_hit_rate']} |",
-            f"| citation hit rate | {s['citation_hit_rate']} |",
+            f"| retrieval hits | {s['retrieval_hits']}/{s['n']} ({s['retrieval_hit_rate']}) |",
+            f"| citation hits | {s['citation_hits']}/{s['n']} ({s['citation_hit_rate']}) |",
+            f"| citations found in tool results | {s['citation_grounded_rate']} |",
+            f"| answers citing an ID no tool returned | {s['answers_citing_unretrieved']} |",
             f"| mean steps / tool calls | {s['mean_steps']} / {s['mean_tool_calls']} |",
             f"| latency p50 / p95 (s) | {s['latency_p50_s']} / {s['latency_p95_s']} |",
             f"| prompt / completion tokens | {s['prompt_tokens']} / {s['completion_tokens']} |",

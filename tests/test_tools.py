@@ -1,3 +1,4 @@
+import time
 import httpx
 import respx
 
@@ -84,3 +85,14 @@ def test_dispatch_clamps_max_results():
     route = respx.get(tools.ARXIV_URL).mock(return_value=httpx.Response(200, text=ARXIV_ATOM))
     tools.dispatch("search_arxiv", {"query": "x", "max_results": 999}, Settings())
     assert route.calls[0].request.url.params["max_results"] == "10"
+
+
+def test_arxiv_requests_are_spaced(monkeypatch):
+    from app import tools
+
+    monkeypatch.setattr(tools, "ARXIV_MIN_INTERVAL_S", 0.2)
+    monkeypatch.setattr(tools, "_arxiv_last", 0.0)
+    t0 = time.monotonic()
+    for _ in range(3):
+        tools._wait_for_arxiv()
+    assert time.monotonic() - t0 >= 0.4  # the 2nd and 3rd calls each waited

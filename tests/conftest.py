@@ -64,3 +64,11 @@ ARXIV_ATOM = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 EMPTY_ATOM = '<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"></feed>'
+
+
+@pytest.fixture(autouse=True)
+def no_arxiv_wait(monkeypatch):
+    """The real 3-second arXiv spacing would only slow the mocked tests down."""
+    from app import tools
+
+    monkeypatch.setattr(tools, "ARXIV_MIN_INTERVAL_S", 0.0)

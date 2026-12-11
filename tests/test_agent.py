@@ -38,7 +38,7 @@ def test_answer_without_tools(settings):
 
 
 def test_step_budget_forces_final_answer(settings):
-    # max_steps=3: three tool-calling turns, then a forced answer with tool_choice="none".
+    # max_steps=3: three tool-calling turns, then a forced answer with no tools offered.
     scripted = [tool_call("search_arxiv", '{"query": "x"}', call_id=f"c{i}") for i in range(3)]
     scripted.append(answer("Best guess [arXiv:2309.06180]."))
     client = FakeClient(scripted)
@@ -46,7 +46,7 @@ def test_step_budget_forces_final_answer(settings):
 
     assert res.stopped_reason == "max_steps"
     assert res.steps == 4
-    assert client.calls[-1]["tool_choice"] == "none"
+    assert "tools" not in client.calls[-1] and "tool_choice" not in client.calls[-1]
     assert res.cited_arxiv_ids == ["2309.06180"]
 
 

@@ -61,5 +61,15 @@ def test_summarize():
     ]
     s = summarize(recs, 5.0)
     assert s["n"] == 3 and s["errors"] == 1
-    assert s["retrieval_hit_rate"] == 1.0 and s["citation_hit_rate"] == 0.5
+    # The crashed question counts as a miss: 2 of 3 retrieved, 1 of 3 cited.
+    assert s["retrieval_hit_rate"] == 0.667 and s["citation_hit_rate"] == 0.333
     assert s["max_steps_hit"] == 1 and s["prompt_tokens"] == 30
+
+
+def test_errors_count_as_misses_and_unretrieved_citations_are_flagged():
+    ok = {"retrieval_hit": True, "citation_hit": True, "steps": 2, "n_tool_calls": 1,
+          "latency_s": 1.0, "prompt_tokens": 1, "completion_tokens": 1, "stopped_reason": "answered",
+          "cited": ["2309.06180", "9999.99999"], "cited_not_retrieved": ["9999.99999"]}
+    s = summarize([ok, {"id": "q2", "error": "boom"}], wall_s=1.0)
+    assert s["retrieval_hit_rate"] == 0.5 and s["citation_hits"] == 1
+    assert s["citation_grounded_rate"] == 0.5 and s["answers_citing_unretrieved"] == 1

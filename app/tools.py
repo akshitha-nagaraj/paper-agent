@@ -1,5 +1,7 @@
 """Paper-search tools: arXiv and Semantic Scholar, plus the OpenAI tool schemas."""
 import re
+import threading
+import time
 import xml.etree.ElementTree as ET
 from typing import Any
 
@@ -12,6 +14,20 @@ S2_URL = "https://api.semanticscholar.org/graph/v1/paper/search"
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
 _VERSION = re.compile(r"v\d+$")
 _SUMMARY_CHARS = 400
+# arXiv's API terms: no more than one request every 3 seconds. Shared by every thread, so
+# `run_eval --concurrency N` queues arXiv calls instead of breaking the limit.
+ARXIV_MIN_INTERVAL_S = 3.0
+_arxiv_lock = threading.Lock()
+_arxiv_last = 0.0
+
+
+def _wait_for_arxiv() -> None:
+    global _arxiv_last
+    with _arxiv_lock:
+        wait = _arxiv_last + ARXIV_MIN_INTERVAL_S - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _arxiv_last = time.monotonic()
 
 
 def normalize_arxiv_id(raw: str) -> str:
@@ -33,6 +49,7 @@ def _arxiv_query(query: str, joiner: str) -> str:
 
 
 def _arxiv_request(query: str, joiner: str, max_results: int, timeout: float) -> list[dict]:
+    _wait_for_arxiv()
     resp = httpx.get(
         ARXIV_URL,
         params={
