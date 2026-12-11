@@ -213,3 +213,29 @@ def run_agent(
         },
     )
     return result_obj
+
+
+# Baseline for the eval: the same model with no tools, answering from what it learned in training.
+# The gap between this and run_agent is what the tools add.
+CLOSED_BOOK_PROMPT = """You are a research assistant. Answer from your own knowledge; you have no tools.
+Start with a one or two sentence direct answer. Cite every paper you rely on as [arXiv:<id>] with the title and year.
+If you are not confident which paper it is, say so plainly instead of guessing an ID.
+"""
+
+
+def run_closed_book(question: str, *, client: Any, settings: Settings, **_: Any) -> AgentResult:
+    rid = uuid.uuid4().hex[:12]
+    t_start = time.perf_counter()
+    usage = {"prompt_tokens": 0, "completion_tokens": 0}
+    messages = [{"role": "system", "content": CLOSED_BOOK_PROMPT}, {"role": "user", "content": question}]
+    answer = _chat(client, settings, messages, usage, allow_tools=False).content or ""
+    return AgentResult(
+        request_id=rid,
+        answer=answer,
+        cited_arxiv_ids=list(dict.fromkeys(m.group(1) for m in _CITED.finditer(answer))),
+        retrieved_arxiv_ids=[],
+        steps=1,
+        tool_calls=[],
+        latency_s=round(time.perf_counter() - t_start, 3),
+        usage=usage,
+    )

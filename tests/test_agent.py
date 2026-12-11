@@ -100,3 +100,12 @@ def test_fit_leaves_short_results_alone():
 
     result = {"results": [{"arxiv_id": "2301.00001"}]}
     assert _fit(result, 800) == _json.dumps(result)
+
+
+def test_closed_book_offers_no_tools(settings):
+    from app.agent import run_closed_book
+
+    client = FakeClient([answer("LoRA [arXiv:2106.09685] (2021).")])
+    res = run_closed_book("which paper?", client=client, settings=settings)
+    assert "tools" not in client.calls[0]
+    assert res.cited_arxiv_ids == ["2106.09685"] and res.retrieved_arxiv_ids == []

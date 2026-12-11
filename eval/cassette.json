@@ -1,0 +1,151 @@
+{
+ "search_arxiv|attention head observation window kv cache|5": {
+  "results": [
+   {
+    "arxiv_id": "2610.18026",
+    "authors": [
+     "Yuechuan Chen",
+     "Yanda Guo",
+     "Xiaoxi Liu",
+     "Weilin Ruan"
+    ],
+    "published": "2026-10-13",
+    "summary": "Some observation-window-based KV cache compressors use prompt attention to identify important tokens but allocate uniform or predefined budgets across heads, overlooking input-dependent differences in budget demand. We propose ChampionKV, an input-adaptive head-wise budget allocator for long-context KV cache compression. It uses the maximum aggregated observation-window attention score as a light\u2026",
+    "title": "ChampionKV: Head-Wise Adaptive Budget Allocation for KV Cache Compression"
+   },
+   {
+    "arxiv_id": "2609.06663",
+    "authors": [
+     "Chin Ting Hsu",
+     "Yu-Syuan Xu",
+     "Ling Zou",
+     "Hsien-Kai Kuo"
+    ],
+    "published": "2026-09-06",
+    "summary": "Although multimodal Large Language Models (MLLMs) excel in diverse tasks, their scalability remains limited by the memory and computational overhead of KV cache storage. Recent KV cache eviction approaches incorporate a cosine similarity-based diversity metric with importance metrics to selectively retain critical key-value pairs. However, cosine similarity involves normalization that discards ma\u2026",
+    "title": "ECOKV: Geometry-Aware KV Cache Eviction via Complementary Diversity Metrics"
+   },
+   {
+    "arxiv_id": "2607.24331",
+    "authors": [
+     "Tan T. Nguyen",
+     "Quan V. Dang"
+    ],
+    "published": "2026-07-27",
+    "summary": "As the inference phase of Large Language Models (LLMs) requires handling long context windows, the Key-Value (KV) cache initially appears to address this challenge but eventually becomes a significant bottleneck as the context window continues to grow. Low-rank compression has recently been studied as an effective approach to reduce KV cache memory while maintaining model performance. However, on\u2026",
+    "title": "DynaCalKV: Key-Value Cache Compression via Head Grouping and Adaptive Rank Allocation"
+   },
+   {
+    "arxiv_id": "2604.15409",
+    "authors": [
+     "Ranjith Chodavarapu",
+     "Lei Xu"
+    ],
+    "published": "2026-04-16",
+    "summary": "KV caching is a ubiquitous optimization in autoregressive transformer inference, long presumed to be numerically equivalent to cache-free computation. This assumption fails under standard FP16 precision: cache-ON and cache-OFF execution paths employ different floating-point accumulation orderings which, due to FP16 non-associativity, produce a deterministic divergence in decoded token sequences. \u2026",
+    "title": "The Illusion of Equivalence: Systematic FP16 Divergence in KV-Cached Autoregressive Inference"
+   },
+   {
+    "arxiv_id": "2608.06849",
+    "authors": [
+     "Yehan Yang",
+     "Junyuan Shang",
+     "Yang Li",
+     "Guanqun Zhao"
+    ],
+    "published": "2026-08-07",
+    "summary": "Long-context LLM inference is bottlenecked by quadratic attention computation and growing KV-cache costs. Existing sparse attention and KV-compression methods typically decide which tokens or heads to preserve from runtime attention scores, observation windows, calibration prompts, or learned gates, making head diagnosis input-dependent and costly to deploy. We propose Autonomy-of-Heads (AoH), a \u2026",
+    "title": "Autonomy-of-Heads: Data-Free Sparse Attention from Frozen Query-Key Geometry"
+   }
+  ]
+ },
+ "search_arxiv|kv cache heavy-hitter tokens|5": {
+  "results": [
+   {
+    "arxiv_id": "2306.14048",
+    "authors": [
+     "Zhenyu Zhang",
+     "Ying Sheng",
+     "Tianyi Zhou",
+     "Tianlong Chen"
+    ],
+    "published": "2023-06-24",
+    "summary": "Large Language Models (LLMs), despite their recent impressive accomplishments, are notably cost-prohibitive to deploy, particularly for applications involving long-content generation, such as dialogue systems and story writing. Often, a large amount of transient state information, referred to as the KV cache, is stored in GPU memory in addition to model parameters, scaling linearly with the seque\u2026",
+    "title": "H$_2$O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models"
+   },
+   {
+    "arxiv_id": "2410.23079",
+    "authors": [
+     "Junqi Zhao",
+     "Zhijin Fang",
+     "Shu Li",
+     "Shaohui Yang"
+    ],
+    "published": "2024-10-30",
+    "summary": "Large language models (LLMs) are essential in natural language processing but often struggle with inference speed and computational efficiency, limiting real-time deployment. The key-value (KV) cache mechanism reduces computational overhead in transformer models, but challenges in maintaining contextual understanding remain. In this paper, we propose BUZZ, a novel KV caching algorithm that levera\u2026",
+    "title": "BUZZ: Beehive-structured Sparse KV Cache with Segmented Heavy Hitters for Efficient LLM Inference"
+   },
+   {
+    "arxiv_id": "2511.11106",
+    "authors": [
+     "Zhonghua Jiang",
+     "Kui Chen",
+     "Kunxi Li",
+     "Keting Yin"
+    ],
+    "published": "2025-11-14",
+    "summary": "Recent advancements in Audio-Video Large Language Models (AV-LLMs) have enhanced their capabilities in tasks like audio-visual question answering and multimodal dialog systems. Video and audio introduce an extended temporal dimension, resulting in a larger key-value (KV) cache compared to static image embedding. A naive optimization strategy is to selectively focus on and retain KV caches of audi\u2026",
+    "title": "AccKV: Towards Efficient Audio-Video LLMs Inference via Adaptive-Focusing and Cross-Calibration KV Cache Optimization"
+   },
+   {
+    "arxiv_id": "2604.17935",
+    "authors": [
+     "Xiao Wang"
+    ],
+    "published": "2026-04-20",
+    "summary": "The key-value (KV) cache is the dominant memory bottleneck during Transformer inference, yet little is known theoretically about how aggressively it can be compressed before multi-step reasoning degrades. We study this through $k$-hop pointer chasing on $n$ tokens under a shared KV cache of size $s$, attention dimension $m$, $H$ heads, $p$-bit precision, and a locality-respecting cache controller\u2026",
+    "title": "How Much Cache Does Reasoning Need? Depth-Cache Tradeoffs in KV-Compressed Transformers"
+   },
+   {
+    "arxiv_id": "2512.12008",
+    "authors": [
+     "Minghui Liu",
+     "Aadi Palnitkar",
+     "Tahseen Rabbani",
+     "Hyunwoo Jae"
+    ],
+    "published": "2025-12-12",
+    "summary": "Large language models (LLMs) have demonstrated remarkable performance on long-context tasks, but are often bottlenecked by memory constraints. Namely, the KV cache, which is used to significantly speed up attention computations, grows linearly with context length. A suite of compression algorithms has been introduced to alleviate cache growth by evicting unimportant tokens. However, several popul\u2026",
+    "title": "Hold Onto That Thought: Assessing KV Cache Compression On Reasoning"
+   }
+  ]
+ },
+ "search_arxiv|paging-inspired memory manager llm kv cache|5": {
+  "results": [
+   {
+    "arxiv_id": "2506.15155",
+    "authors": [
+     "Jiale Xu",
+     "Rui Zhang",
+     "Yi Xiong",
+     "Cong Guo"
+    ],
+    "published": "2025-06-18",
+    "summary": "Large Language Models are increasingly being deployed in datacenters. Serving these models requires careful memory management, as their memory usage includes static weights, dynamic activations, and key-value caches. While static weights are constant and predictable, dynamic components such as activations and KV caches change frequently during runtime, presenting significant challenges for effici\u2026",
+    "title": "eLLM: Elastic Memory Management Framework for Efficient LLM Serving"
+   },
+   {
+    "arxiv_id": "2309.06180",
+    "authors": [
+     "Woosuk Kwon",
+     "Zhuohan Li",
+     "Siyuan Zhuang",
+     "Ying Sheng"
+    ],
+    "published": "2023-09-12",
+    "summary": "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically. When managed inefficiently, this memory can be significantly wasted by fragmentation and redundant duplication, limiting the batch size. To addres\u2026",
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+   }
+  ]
+ }
+}

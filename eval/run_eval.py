@@ -14,7 +14,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from app.agent import make_client, run_agent
+from app.agent import make_client, run_agent, run_closed_book
 from app.config import Settings
 from app.logging_setup import setup_logging
 from app.recorder import ToolRecorder, make_tool_runner
@@ -35,9 +35,9 @@ def load_dataset(path: Path, limit: int | None) -> list[dict]:
     return rows[:limit] if limit else rows
 
 
-def evaluate_one(row: dict, client, settings: Settings, tool_runner=dispatch) -> dict:
+def evaluate_one(row: dict, client, settings: Settings, tool_runner=dispatch, runner=run_agent) -> dict:
     try:
-        res = run_agent(row["question"], client=client, settings=settings, tool_runner=tool_runner)
+        res = runner(row["question"], client=client, settings=settings, tool_runner=tool_runner)
     except Exception as e:  # keep the run going; errors are counted, not hidden
         return {"id": row["id"], "error": f"{type(e).__name__}: {e}"}
     exp = row["expected_arxiv_id"]
@@ -125,6 +125,8 @@ def main() -> None:
     ap.add_argument("--tag", default="baseline")
     ap.add_argument("--concurrency", type=int, default=1)
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--closed-book", action="store_true",
+                    help="baseline: same model, no tools (retrieval metrics do not apply)")
     ap.add_argument("--out-dir", type=Path, default=HERE / "results")
     args = ap.parse_args()
 
@@ -132,11 +134,12 @@ def main() -> None:
     settings = Settings.from_env()
     client = make_client(settings)
     tool_runner = make_tool_runner(settings)
+    runner = run_closed_book if args.closed_book else run_agent
     rows = load_dataset(args.dataset, args.limit)
 
     t0 = time.perf_counter()
     with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
-        records = list(pool.map(lambda r: evaluate_one(r, client, settings, tool_runner), rows))
+        records = list(pool.map(lambda r: evaluate_one(r, client, settings, tool_runner, runner), rows))
     summary = summarize(records, time.perf_counter() - t0)
 
     cache = tool_runner.stats() if isinstance(tool_runner, ToolRecorder) else None
