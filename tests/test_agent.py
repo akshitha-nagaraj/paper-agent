@@ -114,7 +114,7 @@ def test_closed_book_offers_no_tools(settings):
 def _verifying(settings):
     from dataclasses import replace
 
-    return replace(settings, verify=True)
+    return replace(settings, verify=True, max_steps=6)
 
 
 def test_check_sends_back_a_paper_that_does_not_match(settings):
@@ -184,3 +184,20 @@ def test_second_answer_that_abstains_is_kept(settings):
     ])
     res = run_agent("q", client=client, settings=_verifying(settings), tool_runner=fake_tool_runner)
     assert not res.fell_back_to_first_answer and res.answer.startswith("No matching paper")
+
+
+def test_fallback_also_applies_when_the_budget_runs_out(settings):
+    from dataclasses import replace
+
+    client = FakeClient([
+        tool_call("search_arxiv", '{"query": "x"}', call_id="a"),
+        answer("It is [arXiv:2309.06180]."),
+        answer("NO"),
+        tool_call("search_arxiv", '{"query": "y"}', call_id="b"),
+        answer("Forced: it is [arXiv:2309.06180], renamed."),  # no tools offered: budget is spent
+        answer("NO"),
+    ])
+    res = run_agent("q", client=client, settings=replace(settings, verify=True, max_steps=3),
+                    tool_runner=fake_tool_runner)
+    assert res.stopped_reason == "max_steps" and res.fell_back_to_first_answer
+    assert res.answer == "It is [arXiv:2309.06180]."

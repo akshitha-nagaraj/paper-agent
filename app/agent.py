@@ -228,6 +228,10 @@ def run_agent(
                 "If none of those papers matches every detail of the question, say that no matching "
                 "paper was found and list the closest candidates.")})
             answer = _chat(client, settings, messages, usage, allow_tools=False).content or ""
+            if settings.verify and first_answer is not None and not _ABSTAINS.search(answer):
+                if _check_answer(question, answer, retrieved, client, settings, usage) is not None:
+                    rejects += 1
+                    answer, fell_back = first_answer, True
             break
         steps += 1
         msg = _chat(client, settings, messages, usage, allow_tools=True)
