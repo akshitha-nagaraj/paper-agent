@@ -4,12 +4,12 @@ A small tool-calling research agent (arXiv + Semantic Scholar) with a labelled e
 
 Why it exists: it is a realistic workload for a prefix-cache-aware router. Every request shares the same system prompt and tool schemas, then diverges. Running the same eval against the router vs. round-robin gives an application-level comparison (task accuracy plus latency), not just a synthetic benchmark.
 
-## Status (read this before claiming anything)
+## Status (work in progress)
 
-- Offline tests pass (21): tool parsing, agent loop, step budget, bad tool arguments, API endpoint, eval metrics. Also smoke-tested over real HTTP against a mock OpenAI-compatible server.
-- **Not yet run against the real arXiv / Semantic Scholar APIs or a real model.** Run the eval once and check the numbers before you describe this anywhere.
-- The Dockerfile has not been built.
-- The 13-question dataset is a v0 smoke set of famous papers. Expect high scores. Add harder, more recent, less-famous papers before treating the number as meaningful.
+- The agent runs against the real arXiv API and a local model (Qwen2.5-7B-Instruct, 4-bit Q4_K_M, through Ollama). Semantic Scholar is used only when `S2_API_KEY` is set.
+- The eval set is 45 questions in 4 groups (famous, paraphrased, recent, no-answer), split into dev (25) and test (20). Every expected arXiv ID was checked against the arXiv API. See `eval/build/build_dataset.py`.
+- Baseline runs of the original agent and of a closed-book baseline (same model, no tools) are in `results/runs/before-*`. A search fix is being developed on the dev split only. The test split is run once at the end.
+- No final numbers yet. The question set is small, so one question is 4 to 7 percentage points depending on the split.
 
 ## Run
 
