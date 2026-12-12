@@ -58,18 +58,10 @@ tests/            offline: mocked LLM, mocked HTTP (respx)
 ```
 
 Design notes:
-- Plain OpenAI SDK loop, no LangChain: fewer moving parts and easier to explain line by line. If you want LangChain on the resume for real, port `agent.py` to it deliberately rather than listing it unused.
+- Plain OpenAI SDK loop, no LangChain: fewer moving parts, and every step of the loop is visible in one file.
 - Tool failures come back to the model as `{"error": ...}` instead of raising, so one flaky API call does not kill a session.
-- When the step budget runs out the loop forces a final answer with `tool_choice="none"` and records `stopped_reason: "max_steps"`.
+- When the step budget runs out the loop asks for a final answer with no tools offered and records `stopped_reason: "max_steps"`. Sending `tool_choice="none"` instead does not work on every server (Ollama ignores it).
 - Logs are one JSON object per line (`agent.start`, `tool.call`, `agent.done`) with a request id.
-
-## Before this goes on a resume
-
-- [ ] Run the eval against a real endpoint and keep the results files.
-- [ ] Add 15+ harder questions and re-run.
-- [ ] Run the router vs. round-robin comparison with a larger shared prefix.
-- [ ] Read every file and be able to explain the loop, the metrics, and the failure handling without notes.
-- [ ] Only then write the bullet, with numbers from your own run.
 
 ## Repeatable runs: record and replay tool results
 
