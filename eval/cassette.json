@@ -1,4 +1,55 @@
 {
+ "search_arxiv_titles|2025 benchmark llm tools|5": {
+  "results": []
+ },
+ "search_arxiv_titles|attention tiling gpu|5": {
+  "results": []
+ },
+ "search_arxiv_titles|chatbot pair response classification loss|5": {
+  "results": []
+ },
+ "search_arxiv_titles|deepmind antarctic weather station logs|5": {
+  "results": []
+ },
+ "search_arxiv_titles|encoder random words next-sentence|5": {
+  "results": []
+ },
+ "search_arxiv_titles|fine-tuned gpt-3 labeler demonstrations ppo 1.3b|5": {
+  "results": []
+ },
+ "search_arxiv_titles|flashattention penguin population forecasting models energy use|5": {
+  "results": []
+ },
+ "search_arxiv_titles|identity shortcut connections deep convolutional|5": {
+  "results": []
+ },
+ "search_arxiv_titles|kv cache heavy-hitter eviction|5": {
+  "results": []
+ },
+ "search_arxiv_titles|paging kv cache magnetic tape trillion-token contexts|5": {
+  "results": []
+ },
+ "search_arxiv_titles|paging-inspired memory manager kv cache llm serving|5": {
+  "results": []
+ },
+ "search_arxiv_titles|picture encoder text encoder 400 million contrastive objective zero-shot classification|5": {
+  "results": []
+ },
+ "search_arxiv_titles|reasoning traces actions tools plan|5": {
+  "results": []
+ },
+ "search_arxiv_titles|retrieval-augmented generation musical scores chess commentary|5": {
+  "results": []
+ },
+ "search_arxiv_titles|self-attention sequence transduction|5": {
+  "results": []
+ },
+ "search_arxiv_titles|speculative decoding protein 2019|5": {
+  "results": []
+ },
+ "search_arxiv_titles|step-by-step reasoning examples improves large language model|5": {
+  "results": []
+ },
  "search_arxiv|175 billion parameter autoregressive few-shot|5": {
   "results": [
    {
@@ -76,6 +127,68 @@
     "published": "2025-04-16",
     "summary": "AI agents interact with external environments through tool calls, exposing them to attacks like indirect prompt injection that can trigger unauthorized actions. Securing these agents is challenging: they behave autonomously and probabilistically, security requirements evolve depending on the user's task and execution state, and there is an inherent tradeofff between security and utility. In this \u2026",
     "title": "Progent: Securing AI Agents with Privilege Control"
+   }
+  ]
+ },
+ "search_arxiv|2025 benchmark llm tools|5": {
+  "results": [
+   {
+    "arxiv_id": "2503.01763",
+    "authors": [
+     "Zhengliang Shi",
+     "Yuhan Wang",
+     "Lingyong Yan",
+     "Pengjie Ren"
+    ],
+    "published": "2025-03-03",
+    "summary": "Tool learning aims to augment large language models (LLMs) with diverse tools, enabling them to act as agents for solving practical tasks. Due to the limited context length of tool-using LLMs, adopting information retrieval (IR) models to select useful tools from large toolsets is a critical initial step. However, the performance of IR models in tool retrieval tasks remains underexplored and uncl\u2026",
+    "title": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models"
+   },
+   {
+    "arxiv_id": "2502.11705",
+    "authors": [
+     "Georg W\u00f6lflein",
+     "Dyke Ferber",
+     "Daniel Truhn",
+     "Ognjen Arandjelovi\u0107"
+    ],
+    "published": "2025-02-17",
+    "summary": "Tool use has turned large language models (LLMs) into powerful agents that can perform complex multi-step tasks by dynamically utilising external software components. However, these tools must be implemented in advance by human developers, hindering the applicability of LLM agents in domains demanding large numbers of highly specialised tools, like in life sciences and medicine. Motivated by the \u2026",
+    "title": "LLM Agents Making Agent Tools"
+   },
+   {
+    "arxiv_id": "2407.18008",
+    "authors": [
+     "Jan Batzner",
+     "Volker Stocker",
+     "Stefan Schmid",
+     "Gjergji Kasneci"
+    ],
+    "published": "2024-07-25",
+    "summary": "Large language models (LLMs) are increasingly shaping citizens' information ecosystems. Products incorporating LLMs, such as chatbots and AI Companions, are now widely used for decision support and information retrieval, including in sensitive domains, raising concerns about hidden biases and growing potential to shape individual decisions and public opinion. This paper introduces GermanPartiesQA\u2026",
+    "title": "GermanPartiesQA: Benchmarking Commercial Large Language Models and AI Companions for Political Alignment and Sycophancy"
+   },
+   {
+    "arxiv_id": "2503.18129",
+    "authors": [
+     "Varvara Krechetova",
+     "Denis Kochedykov"
+    ],
+    "published": "2025-03-23",
+    "summary": "This paper establishes a benchmark for evaluating tool-calling capabilities of large language models (LLMs) on multi-step geospatial tasks relevant to commercial GIS practitioners. We assess eight commercial LLMs (Claude Sonnet 3.5 and 4, Claude Haiku 3.5, Gemini 2.0 Flash, Gemini 2.5 Pro Preview, GPT-4o, GPT-4.1 and o4-mini) using a simple tool-calling agent equipped with 23 geospatial functions\u2026",
+    "title": "GeoBenchX: Benchmarking LLMs in Agent Solving Multistep Geospatial Tasks"
+   },
+   {
+    "arxiv_id": "2609.05818",
+    "authors": [
+     "Bryce Cai",
+     "Geetha Jeyapragasan",
+     "Samira Nedungadi",
+     "Jake Yukich"
+    ],
+    "published": "2026-09-05",
+    "summary": "We introduce ABLE, a benchmark for evaluating LLM agents' ability to use biological AI models (BAIMs), such as ProteinMPNN and AlphaFold3, in dual-use protein design workflows. ABLE assesses agent performance through a set of tasks spanning structure retrieval, sequence generation, and design validation. We evaluate 15 frontier models and find that seven refuse all tasks, while the remaining mode\u2026",
+    "title": "Agentic BAIM-LLM Evaluation (ABLE): Benchmarking LLM Use of Protein Design Tools"
    }
   ]
  },
@@ -206,6 +319,20 @@
    }
   ]
  },
+ "search_arxiv|2025 inference engine speculative decoding memory limited mobile gpus|5": {
+  "results": [
+   {
+    "arxiv_id": "2506.01986",
+    "authors": [
+     "Selin Yildirim",
+     "Deming Chen"
+    ],
+    "published": "2025-05-16",
+    "summary": "Recent advancements in speculative decoding have demonstrated considerable speedup across a wide array of large language model (LLM) tasks. Speculative decoding inherently relies on sacrificing extra memory allocations to generate several candidate tokens, of which acceptance rate drives the speedup. However, deploying speculative decoding on memory-constrained devices, such as mobile GPUs, remai\u2026",
+    "title": "SpecMemo: Speculative Decoding is in Your Pocket"
+   }
+  ]
+ },
  "search_arxiv|2025 inference engine speculative decoding memory-limited mobile gpus|5": {
   "results": [
    {
@@ -217,6 +344,69 @@
     "published": "2025-05-16",
     "summary": "Recent advancements in speculative decoding have demonstrated considerable speedup across a wide array of large language model (LLM) tasks. Speculative decoding inherently relies on sacrificing extra memory allocations to generate several candidate tokens, of which acceptance rate drives the speedup. However, deploying speculative decoding on memory-constrained devices, such as mobile GPUs, remai\u2026",
     "title": "SpecMemo: Speculative Decoding is in Your Pocket"
+   }
+  ]
+ },
+ "search_arxiv|2025 kv cache compression accuracy 10%|5": {
+  "results": [
+   {
+    "arxiv_id": "2512.17917",
+    "authors": [
+     "Aomufei Yuan",
+     "Zhiming Wang",
+     "Ruijie Miao",
+     "Dayu Wang"
+    ],
+    "published": "2025-12-01",
+    "summary": "As the context length of current large language models (LLMs) rapidly increases, the memory demand for the Key-Value (KV) cache is becoming a bottleneck for LLM deployment and batch processing. Traditional KV cache compression methods typically involve permanently evicting or irreversibly merging \"less important\" tokens with low attention scores. This approach results in the unrecoverable loss of\u2026",
+    "title": "KVReviver: Reversible KV Cache Compression with Sketch-Based Token Reconstruction"
+   },
+   {
+    "arxiv_id": "2508.10395",
+    "authors": [
+     "Aditya Tomar",
+     "Coleman Hooper",
+     "Minjae Lee",
+     "Haocheng Xi"
+    ],
+    "published": "2025-08-14",
+    "summary": "Although LLM inference has emerged as a critical workload for many downstream applications, efficiently inferring LLMs is challenging due to the substantial memory footprint and bandwidth requirements. In parallel, compute capabilities have steadily outpaced both memory capacity and bandwidth over the last few decades, a trend that remains evident in modern GPU hardware and exacerbates the challe\u2026",
+    "title": "XQuant: Breaking the Memory Wall for LLM Inference with KV Cache Rematerialization"
+   },
+   {
+    "arxiv_id": "2506.11886",
+    "authors": [
+     "Xiaoran Liu",
+     "Siyang He",
+     "Qiqi Wang",
+     "Ruixiao Li"
+    ],
+    "published": "2025-06-13",
+    "summary": "Large Language Models struggle with memory demands from the growing Key-Value (KV) cache as context lengths increase. Existing compression methods homogenize head dimensions or rely on attention-guided token pruning, often sacrificing accuracy or introducing computational overhead. We propose FourierAttention, a training-free framework that exploits the heterogeneous roles of transformer head dim\u2026",
+    "title": "Beyond Homogeneous Attention: Memory-Efficient LLMs via Fourier-Approximated KV Cache"
+   },
+   {
+    "arxiv_id": "2506.02850",
+    "authors": [
+     "Mengyue Wang",
+     "Shuo Chen",
+     "Kristian Kersting",
+     "Volker Tresp"
+    ],
+    "published": "2025-06-03",
+    "summary": "Recent advances in Video Large Language Models (VLLMs) have significantly enhanced their ability to understand video content. Nonetheless, processing long videos remains challenging due to high computational demands and the redundancy present in the visual data. In this work, we propose METok, a training-free, Multi-stage Event-based Token compression framework designed to accelerate VLLMs' infer\u2026",
+    "title": "METok: Multi-Stage Event-based Token Compression for Efficient Long Video Understanding"
+   },
+   {
+    "arxiv_id": "2510.16292",
+    "authors": [
+     "Yutong Wang",
+     "Haiyu Wang",
+     "Sai Qian Zhang"
+    ],
+    "published": "2025-10-18",
+    "summary": "Vision-Language Models (VLMs) are integral to tasks such as image captioning and visual question answering, but their high computational cost, driven by large memory footprints and processing time, limits their scalability and real-time applicability. In this work, we propose leveraging Singular-Value Decomposition (SVD) over the joint query (Q), key (K), and value (V) weight matrices to reduce K\u2026",
+    "title": "QSVD: Efficient Low-rank Approximation for Unified Query-Key-Value Weight Compression in Low-Precision Vision-Language Models"
    }
   ]
  },
@@ -437,6 +627,68 @@
     "published": "2025-03-03",
     "summary": "Tool learning aims to augment large language models (LLMs) with diverse tools, enabling them to act as agents for solving practical tasks. Due to the limited context length of tool-using LLMs, adopting information retrieval (IR) models to select useful tools from large toolsets is a critical initial step. However, the performance of IR models in tool retrieval tasks remains underexplored and uncl\u2026",
     "title": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models"
+   }
+  ]
+ },
+ "search_arxiv|api language model self-supervised|5": {
+  "results": [
+   {
+    "arxiv_id": "2412.00624",
+    "authors": [
+     "Yogesh Kulkarni",
+     "Pooyan Fazli"
+    ],
+    "published": "2024-12-01",
+    "summary": "Recent advances in video-large language models (Video-LLMs) have led to significant progress in video understanding. Current preference optimization methods often rely on proprietary APIs or human-annotated captions to generate preference data (i.e., pairs of model outputs ranked by quality or alignment with human judgment), which is then used to train models for video-language alignment. This ap\u2026",
+    "title": "VideoSAVi: Self-Aligned Video Language Models without Human Supervision"
+   },
+   {
+    "arxiv_id": "2604.07891",
+    "authors": [
+     "Ponnampalam Pirapuraj",
+     "Tamal Mondal",
+     "Sharanya Gupta",
+     "Akash Lal"
+    ],
+    "published": "2026-04-09",
+    "summary": "Application Programming Interfaces (APIs) are crucial to software development, enabling integration of existing systems with new applications by reusing tried and tested code, saving development time and increasing software safety. In particular, the Java standard library APIs, along with numerous third-party APIs, are extensively utilized in the development of enterprise application software. Ho\u2026",
+    "title": "AFGNN: API Misuse Detection using Graph Neural Networks and Clustering"
+   },
+   {
+    "arxiv_id": "2302.04761",
+    "authors": [
+     "Timo Schick",
+     "Jane Dwivedi-Yu",
+     "Roberto Dess\u00ec",
+     "Roberta Raileanu"
+    ],
+    "published": "2023-02-09",
+    "summary": "Language models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of\u2026",
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools"
+   },
+   {
+    "arxiv_id": "2506.16552",
+    "authors": [
+     "Fengyu Cai",
+     "Tong Chen",
+     "Xinran Zhao",
+     "Sihao Chen"
+    ],
+    "published": "2025-06-19",
+    "summary": "Dense retrievers play a vital role in accessing external and specialized knowledge to augment language models (LMs). Training dense retrievers typically requires annotated query-document pairs, which are costly to create and scarce in specialized domains (e.g., code) or in complex settings (e.g., requiring reasoning). These practical challenges have sparked growing interest in self-supervised ret\u2026",
+    "title": "Revela: Dense Retriever Learning via Language Modeling"
+   },
+   {
+    "arxiv_id": "2606.05336",
+    "authors": [
+     "Clark Mingxuan Ju",
+     "Yuwei Qiu",
+     "Tong Zhao",
+     "Neil Shah"
+    ],
+    "published": "2026-06-03",
+    "summary": "Personalizing large language models (LLMs) has become a central challenge as LLMs are deployed across recommendation, search, dialogue, and content generation -- settings where the same query should yield different answers given different users. A promising route is to summarize each user's interaction history into a natural-language memory or profile and prepend it to the prompt to facilitate pe\u2026",
+    "title": "Self-supervised User Profile Generation for Personalization"
    }
   ]
  },
@@ -1055,6 +1307,34 @@
    }
   ]
  },
+ "search_arxiv|chatbot pair response classification|5": {
+  "results": [
+   {
+    "arxiv_id": "2611.31251",
+    "authors": [
+     "Ramez Kouzy",
+     "Saketh Vinjamuri",
+     "Sarah Ghalayini",
+     "Jack Gallifant"
+    ],
+    "published": "2026-10-17",
+    "summary": "Large language model (LLM) chatbots are increasingly used by patients seeking cancer information, but their safety when users present evidence-misaligned beliefs about treatment remains uncharacterized. We hypothesized that LLMs exhibit validation bias, affirming rather than correcting such beliefs, and evaluated this with a 2x2x2 factorial design crossing conversation format (single-turn vs mult\u2026",
+    "title": "Validation Bias in Large Language Model Responses to Cancer Treatment Queries: A Factorial Cross-Sectional Study"
+   },
+   {
+    "arxiv_id": "2502.09597",
+    "authors": [
+     "Siyan Zhao",
+     "Mingyi Hong",
+     "Yang Liu",
+     "Devamanyu Hazarika"
+    ],
+    "published": "2025-02-13",
+    "summary": "Large Language Models (LLMs) are increasingly used as chatbots, yet their ability to personalize responses to user preferences remains limited. We introduce PrefEval, a benchmark for evaluating LLMs' ability to infer, memorize and adhere to user preferences in a long-context conversational setting. PrefEval comprises 3,000 manually curated user preference and query pairs spanning 20 topics. PrefE\u2026",
+    "title": "Do LLMs Recognize Your Preferences? Evaluating Personalized Preference Following in LLMs"
+   }
+  ]
+ },
  "search_arxiv|contrastive learning multimodal 400 million image-caption pairs zero-shot classification|5": {
   "results": [
    {
@@ -1297,6 +1577,62 @@
     "published": "2023-09-12",
     "summary": "British Antarctic Survey (BAS) researchers launch annual expeditions to the Antarctic in order to estimate Antarctic Krill biomass and assess the change from previous years. These comparisons provide insight into the effects of the current environment on this key component of the marine food chain. In this work we have developed tools for automating the data collection and analysis process, using\u2026",
     "title": "Computer Vision Pipeline for Automated Antarctic Krill Analysis"
+   }
+  ]
+ },
+ "search_arxiv|deepmind antarctic weather station logs|5": {
+  "results": [
+   {
+    "arxiv_id": "2101.09887",
+    "authors": [
+     "C. Kato",
+     "W. Kihara",
+     "Y. Ko",
+     "A. Kadokura"
+    ],
+    "published": "2021-01-25",
+    "summary": "Muon detectors and neutron monitors were recently installed at Syowa Station, in the Antarctic, to observe different types of secondary particles resulting from cosmic ray interactions simultaneously from the same location. Continuing observations will give new insight into the response of muon detectors to atmospheric and geomagnetic effects. Operation began in February, 2018 and the system has \u2026",
+    "title": "New cosmic ray observations at Syowa Station in the Antarctic for space weather study"
+   },
+   {
+    "arxiv_id": "1804.02985",
+    "authors": [
+     "Michael A. Sharpe",
+     "Sophie A. Murray"
+    ],
+    "published": "2018-04-06",
+    "summary": "The Met Office Space Weather Operations Centre was founded in 2014 and part of its remit is a daily Space Weather Technical Forecast to help the UK build resilience to space weather impacts; guidance includes four day geo-magnetic storm forecasts (GMSF) and X-ray flare forecasts (XRFF). It is crucial for forecasters, users, modelers and stakeholders to understand the strengths and weaknesses of t\u2026",
+    "title": "Verification of Space Weather Forecasts issued by the Met Office Space Weather Operations Centre"
+   },
+   {
+    "arxiv_id": "1703.06754",
+    "authors": [
+     "Sophie A. Murray",
+     "Suzy Bingham",
+     "Michael Sharpe",
+     "David R. Jackson"
+    ],
+    "published": "2017-03-20",
+    "summary": "The Met Office Space Weather Operations Centre produces 24/7/365 space weather guidance, alerts, and forecasts to a wide range of government and commercial end users across the United Kingdom. Solar flare forecasts are one of its products, which are issued multiple times a day in two forms; forecasts for each active region on the solar disk over the next 24 hours, and full-disk forecasts for the \u2026",
+    "title": "Flare forecasting at the Met Office Space Weather Operations Centre"
+   },
+   {
+    "arxiv_id": "1806.09861",
+    "authors": [
+     "Sophie A. Murray"
+    ],
+    "published": "2018-06-26",
+    "summary": "The space weather community has begun to use frontier methods such as data assimilation, machine learning, and ensemble modeling to advance current operational forecasting efforts. This was highlighted by a multi-disciplinary session at the 2017 American Geophysical Union Meeting, 'Frontier Solar-Terrestrial Science Enabled by the Combination of Data-Driven Techniques and Physics-Based Understand\u2026",
+    "title": "The importance of ensemble techniques for operational space weather forecasting"
+   },
+   {
+    "arxiv_id": "1305.5508",
+    "authors": [
+     "Krzysztof Sienicki"
+    ],
+    "published": "2013-05-08",
+    "summary": "Recently Lazzara et al. (2012) presented a review of the technical and scientific progress in deployment, data collection and analysis of the Automated Weather Stations (AWS) in the Antarctic. In the subsection entitled Science Applications using AWS Observations, the authors briefly account for several scientific occurrences of meteorological data collected by AWS.",
+    "title": "Comments on: Antarctic Automatic Weather Station Program: 30 Years of Polar Observations"
    }
   ]
  },
@@ -1931,6 +2267,120 @@
    }
   ]
  },
+ "search_arxiv|flashattention penguin population forecasting models energy use|5": {
+  "results": [
+   {
+    "arxiv_id": "1603.01376",
+    "authors": [
+     "Florian Ziel",
+     "Bidong Liu"
+    ],
+    "published": "2016-03-04",
+    "summary": "We present a methodology for probabilistic load forecasting that is based on lasso (least absolute shrinkage and selection operator) estimation. The model considered can be regarded as a bivariate time-varying threshold autoregressive(AR) process for the hourly electric load and temperature. The joint modeling approach incorporates the temperature effects directly, and reflects daily, weekly, and\u2026",
+    "title": "Lasso estimation for GEFCom2014 probabilistic electric load forecasting"
+   },
+   {
+    "arxiv_id": "2502.19086",
+    "authors": [
+     "Stefano Damato",
+     "Dario Azzimonti",
+     "Giorgio Corani"
+    ],
+    "published": "2025-02-26",
+    "summary": "We adopt Gaussian Processes (GPs) as latent functions for probabilistic forecasting of intermittent time series. The model is trained in a Bayesian framework that accounts for the uncertainty about the latent function. We couple the latent GP variable with two types of forecast distributions: the negative binomial (NegBinGP) and the Tweedie distribution (TweedieGP). While the negative binomial ha\u2026",
+    "title": "Forecasting intermittent time series with Gaussian Processes and Tweedie likelihood"
+   },
+   {
+    "arxiv_id": "1809.03561",
+    "authors": [
+     "Florian Ziel"
+    ],
+    "published": "2018-09-10",
+    "summary": "We present a simple quantile regression-based forecasting method that was applied in a probabilistic load forecasting framework of the Global Energy Forecasting Competition 2017 (GEFCom2017). The hourly load data is log transformed and split into a long-term trend component and a remainder term. The key forecasting element is the quantile regression approach for the remainder term that takes into\u2026",
+    "title": "Quantile Regression for Qualifying Match of GEFCom2017 Probabilistic Load Forecasting"
+   },
+   {
+    "arxiv_id": "astro-ph/0510346",
+    "authors": [
+     " The Dark Energy Survey Collaboration"
+    ],
+    "published": "2005-10-12",
+    "summary": "We describe the Dark Energy Survey (DES), a proposed optical-near infrared survey of 5000 sq. deg of the South Galactic Cap to ~24th magnitude in SDSS griz, that would use a new 3 sq. deg CCD camera to be mounted on the Blanco 4-m telescope at Cerro Telolo Inter-American Observatory (CTIO). The survey data will allow us to measure the dark energy and dark matter densities and the dark energy equa\u2026",
+    "title": "The Dark Energy Survey"
+   },
+   {
+    "arxiv_id": "1211.0310",
+    "authors": [
+     " LSST Dark Energy Science Collaboration"
+    ],
+    "published": "2012-11-01",
+    "summary": "This white paper describes the LSST Dark Energy Science Collaboration (DESC), whose goal is the study of dark energy and related topics in fundamental physics with data from the Large Synoptic Survey Telescope (LSST). It provides an overview of dark energy science and describes the current and anticipated state of the field. It makes the case for the DESC by laying out a robust analytical framewo\u2026",
+    "title": "Large Synoptic Survey Telescope: Dark Energy Science Collaboration"
+   }
+  ]
+ },
+ "search_arxiv|identity shortcut connections convolutional layers|5": {
+  "results": [
+   {
+    "arxiv_id": "1806.00145",
+    "authors": [
+     "Chris Hettinger",
+     "Tanner Christensen",
+     "Jeffrey Humpherys",
+     "Tyler J. Jarvis"
+    ],
+    "published": "2018-06-01",
+    "summary": "Due to the success of residual networks (resnets) and related architectures, shortcut connections have quickly become standard tools for building convolutional neural networks. The explanations in the literature for the apparent effectiveness of shortcuts are varied and often contradictory. We hypothesize that shortcuts work primarily because they act as linear counterparts to nonlinear layers. W\u2026",
+    "title": "Tandem Blocks in Deep Convolutional Neural Networks"
+   },
+   {
+    "arxiv_id": "1811.06878",
+    "authors": [
+     "Jung HyoungHo",
+     "Lee Ryong",
+     "Lee Sanghwan",
+     "Hwang Wonjun"
+    ],
+    "published": "2018-11-16",
+    "summary": "In visual recognition, the key to the performance improvement of ResNet is the success in establishing the stack of deep sequential convolutional layers using identical mapping by a shortcut connection. It results in multiple paths of data flow under a network and the paths are merged with the equal weights. However, it is questionable whether it is correct to use the fixed and predefined weights\u2026",
+    "title": "Residual Convolutional Neural Network Revisited with Active Weighted Mapping"
+   },
+   {
+    "arxiv_id": "1707.08866",
+    "authors": [
+     "Yi Yao Huang",
+     "William Yang Wang"
+    ],
+    "published": "2017-07-27",
+    "summary": "Deep residual learning (ResNet) is a new method for training very deep neural networks using identity map-ping for shortcut connections. ResNet has won the ImageNet ILSVRC 2015 classification task, and achieved state-of-the-art performances in many computer vision tasks. However, the effect of residual learning on noisy natural language processing tasks is still not well understood. In this paper\u2026",
+    "title": "Deep Residual Learning for Weakly-Supervised Relation Extraction"
+   },
+   {
+    "arxiv_id": "1808.00278",
+    "authors": [
+     "Zechun Liu",
+     "Baoyuan Wu",
+     "Wenhan Luo",
+     "Xin Yang"
+    ],
+    "published": "2018-08-01",
+    "summary": "In this work, we study the 1-bit convolutional neural networks (CNNs), of which both the weights and activations are binary. While being efficient, the classification accuracy of the current 1-bit CNNs is much worse compared to their counterpart real-valued CNN models on the large-scale dataset, like ImageNet. To minimize the performance gap between the 1-bit and real-valued CNN models, we propos\u2026",
+    "title": "Bi-Real Net: Enhancing the Performance of 1-bit CNNs With Improved Representational Capability and Advanced Training Algorithm"
+   },
+   {
+    "arxiv_id": "2206.03687",
+    "authors": [
+     "Zhiyuan You",
+     "Lei Cui",
+     "Yujun Shen",
+     "Kai Yang"
+    ],
+    "published": "2022-06-08",
+    "summary": "Despite the rapid advance of unsupervised anomaly detection, existing methods require to train separate models for different objects. In this work, we present UniAD that accomplishes anomaly detection for multiple classes with a unified framework. Under such a challenging setting, popular reconstruction networks may fall into an \"identical shortcut\", where both normal and anomalous samples can be\u2026",
+    "title": "A Unified Model for Multi-class Anomaly Detection"
+   }
+  ]
+ },
  "search_arxiv|identity shortcut connections convolutional networks|5": {
   "results": [
    {
@@ -2034,6 +2484,67 @@
   ]
  },
  "search_arxiv|kv cache heavy-hitter tokens|5": {
+  "results": [
+   {
+    "arxiv_id": "2306.14048",
+    "authors": [
+     "Zhenyu Zhang",
+     "Ying Sheng",
+     "Tianyi Zhou",
+     "Tianlong Chen"
+    ],
+    "published": "2023-06-24",
+    "summary": "Large Language Models (LLMs), despite their recent impressive accomplishments, are notably cost-prohibitive to deploy, particularly for applications involving long-content generation, such as dialogue systems and story writing. Often, a large amount of transient state information, referred to as the KV cache, is stored in GPU memory in addition to model parameters, scaling linearly with the seque\u2026",
+    "title": "H$_2$O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models"
+   },
+   {
+    "arxiv_id": "2410.23079",
+    "authors": [
+     "Junqi Zhao",
+     "Zhijin Fang",
+     "Shu Li",
+     "Shaohui Yang"
+    ],
+    "published": "2024-10-30",
+    "summary": "Large language models (LLMs) are essential in natural language processing but often struggle with inference speed and computational efficiency, limiting real-time deployment. The key-value (KV) cache mechanism reduces computational overhead in transformer models, but challenges in maintaining contextual understanding remain. In this paper, we propose BUZZ, a novel KV caching algorithm that levera\u2026",
+    "title": "BUZZ: Beehive-structured Sparse KV Cache with Segmented Heavy Hitters for Efficient LLM Inference"
+   },
+   {
+    "arxiv_id": "2511.11106",
+    "authors": [
+     "Zhonghua Jiang",
+     "Kui Chen",
+     "Kunxi Li",
+     "Keting Yin"
+    ],
+    "published": "2025-11-14",
+    "summary": "Recent advancements in Audio-Video Large Language Models (AV-LLMs) have enhanced their capabilities in tasks like audio-visual question answering and multimodal dialog systems. Video and audio introduce an extended temporal dimension, resulting in a larger key-value (KV) cache compared to static image embedding. A naive optimization strategy is to selectively focus on and retain KV caches of audi\u2026",
+    "title": "AccKV: Towards Efficient Audio-Video LLMs Inference via Adaptive-Focusing and Cross-Calibration KV Cache Optimization"
+   },
+   {
+    "arxiv_id": "2604.17935",
+    "authors": [
+     "Xiao Wang"
+    ],
+    "published": "2026-04-20",
+    "summary": "The key-value (KV) cache is the dominant memory bottleneck during Transformer inference, yet little is known theoretically about how aggressively it can be compressed before multi-step reasoning degrades. We study this through $k$-hop pointer chasing on $n$ tokens under a shared KV cache of size $s$, attention dimension $m$, $H$ heads, $p$-bit precision, and a locality-respecting cache controller\u2026",
+    "title": "How Much Cache Does Reasoning Need? Depth-Cache Tradeoffs in KV-Compressed Transformers"
+   },
+   {
+    "arxiv_id": "2512.12008",
+    "authors": [
+     "Minghui Liu",
+     "Aadi Palnitkar",
+     "Tahseen Rabbani",
+     "Hyunwoo Jae"
+    ],
+    "published": "2025-12-12",
+    "summary": "Large language models (LLMs) have demonstrated remarkable performance on long-context tasks, but are often bottlenecked by memory constraints. Namely, the KV cache, which is used to significantly speed up attention computations, grows linearly with context length. A suite of compression algorithms has been introduced to alleviate cache growth by evicting unimportant tokens. However, several popul\u2026",
+    "title": "Hold Onto That Thought: Assessing KV Cache Compression On Reasoning"
+   }
+  ]
+ },
+ "search_arxiv|kv cache tokens heavy-hitter|5": {
   "results": [
    {
     "arxiv_id": "2306.14048",
@@ -2405,6 +2916,66 @@
     "published": "2026-01-02",
     "summary": "Low-Rank Adaptation (LoRA) has become a popular solution for fine-tuning large language models (LLMs) in federated settings, dramatically reducing update costs by introducing trainable low-rank matrices. However, when integrated with frameworks like FedIT, LoRA introduces a critical vulnerability: clients submit $A$ and $B$ matrices separately, while only their product $AB$ determines the model u\u2026",
     "title": "Low Rank Comes with Low Security: Gradient Assembly Poisoning Attacks against Distributed LoRA-based LLM Systems"
+   }
+  ]
+ },
+ "search_arxiv|low-rank update matrices|5": {
+  "results": [
+   {
+    "arxiv_id": "1402.5056",
+    "authors": [
+     "Steffen B\u00f6rm",
+     "Knut Reimer"
+    ],
+    "published": "2014-02-20",
+    "summary": "Many matrices appearing in numerical methods for partial differential equations and integral equations are rank-structured, i.e., they contain submatrices that can be approximated by matrices of low rank. A relatively general class of rank-structured matrices are $\\mathcal{H}^2$-matrices: they can reach the optimal order of complexity, but are still general enough for a large number of practical \u2026",
+    "title": "Efficient arithmetic operations for rank-structured matrices based on hierarchical low-rank updates"
+   },
+   {
+    "arxiv_id": "2207.09074",
+    "authors": [
+     "Rakib Hyder",
+     "Ken Shao",
+     "Boyu Hou",
+     "Panos Markopoulos"
+    ],
+    "published": "2022-07-19",
+    "summary": "Incremental Task learning (ITL) is a category of continual learning that seeks to train a single network for multiple tasks (one after another), where training data for each task is only available during the training of that task. Neural networks tend to forget older tasks when they are trained for the newer tasks; this property is often known as catastrophic forgetting. To address this issue, IT\u2026",
+    "title": "Incremental Task Learning with Incremental Rank Updates"
+   },
+   {
+    "arxiv_id": "2309.02411",
+    "authors": [
+     "Bojia Zi",
+     "Xianbiao Qi",
+     "Lingzhi Wang",
+     "Jianan Wang"
+    ],
+    "published": "2023-09-05",
+    "summary": "In this paper, we present Delta-LoRA, which is a novel parameter-efficient approach to fine-tune large language models (LLMs). In contrast to LoRA and other low-rank adaptation methods such as AdaLoRA, Delta-LoRA not only updates the low-rank matrices $\\bA$ and $\\bB$, but also propagate the learning to the pre-trained weights $\\bW$ via updates utilizing the delta of the product of two low-rank ma\u2026",
+    "title": "Delta-LoRA: Fine-Tuning High-Rank Parameters with the Delta of Low-Rank Matrices"
+   },
+   {
+    "arxiv_id": "2403.14946",
+    "authors": [
+     "Hwichan Kim",
+     "Shota Sasaki",
+     "Sho Hoshino",
+     "Ukyo Honda"
+    ],
+    "published": "2024-03-22",
+    "summary": "Low-Rank Adaptation (LoRA) is a widely used Parameter-Efficient Fine-Tuning (PEFT) method that updates an initial weight matrix $W_0$ with a delta matrix $\u0394W$ consisted by two low-rank matrices $A$ and $B$. A previous study suggested that there is correlation between $W_0$ and $\u0394W$. In this study, we aim to delve deeper into relationships between $W_0$ and low-rank matrices $A$ and $B$ to further\u2026",
+    "title": "A Single Linear Layer Yields Task-Adapted Low-Rank Matrices"
+   },
+   {
+    "arxiv_id": "2602.05255",
+    "authors": [
+     "Ao Chen",
+     "Christopher Roth"
+    ],
+    "published": "2026-02-05",
+    "summary": "We present lrux, a JAX-based software package for fast low-rank updates of determinants and Pfaffians, targeting the dominant computational bottleneck in various quantum Monte Carlo (QMC) algorithms. The package implements efficient low-rank updates that reduce the cost of successive wavefunction evaluations from $\\mathcal{O}(n^3)$ to $\\mathcal{O}(n^2k)$ when the update rank $k$ is smaller than t\u2026",
+    "title": "lrux: Fast low-rank updates of determinants and Pfaffians in JAX"
    }
   ]
  },
