@@ -41,5 +41,26 @@
   "n05": "abstained",
   "n06": "abstained",
   "n09": "abstained"
+ },
+ "final-test": {
+  "n02": "abstained",
+  "n04": "abstained",
+  "n07": "abstained",
+  "n08": "abstained",
+  "n10": "abstained"
+ },
+ "before-agent-test": {
+  "n02": "abstained",
+  "n04": "abstained",
+  "n07": "abstained",
+  "n08": "abstained",
+  "n10": "abstained"
+ },
+ "before-closedbook-test": {
+  "n02": "abstained",
+  "n04": "abstained",
+  "n07": "claimed",
+  "n08": "claimed",
+  "n10": "claimed"
  }
 }

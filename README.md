@@ -4,17 +4,48 @@ A small research agent that answers questions about ML papers by searching arXiv
 
 It is a plain tool-calling loop on the OpenAI SDK and works with any OpenAI-compatible endpoint (vLLM, Ollama, or the [vllm-prefix-router](https://github.com/akshitha-nagaraj/vllm-prefix-router)).
 
-## Status
+## Results
 
-Work in progress. Baseline runs are done and a search fix is being developed on the dev split. The test split is run once, at the end, and reported separately. There are no final numbers yet.
+Model `qwen2.5:7b-instruct`, 4-bit (Q4_K_M), run locally through Ollama. 45 questions, split into dev (25) and test (20). All changes to the agent were made by looking at dev only, and the test split was run once with the final agent.
+
+Test split (20 questions, 15 with an answer)
+
+| | correct citation | said no match on no-answer questions |
+|---|---|---|
+| closed-book (same model, no tools) | 2/15 | 2/5 |
+| agent | **6/15** | **5/5** |
+
+By group on test, the agent got 1/5 famous, 1/5 paraphrased and 4/5 recent papers right. Closed-book got 0/5, 2/5 and 0/5. Closed-book claimed that 3 of the 5 invented papers exist and gave real arXiv IDs belonging to unrelated papers. The agent cited an ID that no search returned in 2 of 20 answers, for example "Attention is All You Need" with the wrong ID while listing near misses.
+
+The set is small. On test one question is 7 points, and rerunning the same agent on dev moved the score by one question. Treat differences of one or two questions as noise.
+
+What the numbers say
+
+- Search helps most where the model's own knowledge stops. Recent (2025) papers go from 0/5 to 4/5.
+- Search barely helps on paraphrased questions. arXiv's search matches words, and these questions share no words with the title.
+- Famous papers still fail often, because the agent usually runs one search and the right paper is not in the top results.
+
+What did not work (dev split)
+
+Three changes were tried on dev, each run on all 25 dev questions.
+
+| dev | correct citation (of 20) | said no match (of 5) |
+|---|---|---|
+| original agent | 8 (9 on a rerun) | 3 (4 on a rerun) |
+| fix 1, strict answer check | 5 | 5 |
+| fix 2, new prompt and title search, no check | 7 | 5 |
+| fix 3, looser answer check, keeps the first answer if the check fails twice | 5 | 5 |
+
+The answer check asks the same model a yes or no question about whether the cited paper is the one the question describes. Tested on its own against 48 dev answers whose correctness was known, the strict wording accepted only 2 of 9 correct papers and the looser wording accepted 7 of 9. Every rejection sends the agent to search again, and the second search usually found a worse paper. For a 4-bit 7B model the check cost more correct answers than it saved, so it is off by default (`VERIFY=1` turns it on). The final agent is fix 2. On test it scored the same as the original agent (6/15 and 5/5).
+
+All runs, including the failed fixes, are in `results/runs/`. Hand labels for the no-answer questions are in `results/labels/no_answer.json`.
 
 ## How the agent works
 
 1. The model turns the question into a few keywords and calls `search_arxiv`.
 2. It can search again with different keywords, or call `search_arxiv_titles`, which searches paper titles only. Title search ranks a known paper much higher when the query contains words from its title.
-3. When the model answers, the first paper it cites is checked before the answer is accepted. If no search returned that ID, the answer is sent back. Otherwise the model gets a separate yes or no question comparing the question with the paper's title and abstract, and a NO sends the answer back with a note to keep looking. After two rejections the answer is accepted as it is.
-4. A search the model already ran is not run again. The model is told to use different keywords instead.
-5. After 6 steps the loop asks for a final answer with no tools offered. (Sending `tool_choice="none"` is not enough, because Ollama ignores it.)
+3. A search the model already ran is not run again. The model is told to use different keywords instead.
+4. After 6 steps the loop asks for a final answer with no tools offered. (Sending `tool_choice="none"` is not enough, because Ollama ignores it.)
 
 Other choices that affect the model's behaviour
 
