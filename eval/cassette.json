@@ -59,6 +59,193 @@
    }
   ]
  },
+ "search_arxiv|attention-sink streaming llm|5": {
+  "results": [
+   {
+    "arxiv_id": "2309.17453",
+    "authors": [
+     "Guangxuan Xiao",
+     "Yuandong Tian",
+     "Beidi Chen",
+     "Song Han"
+    ],
+    "published": "2023-09-29",
+    "summary": "Deploying Large Language Models (LLMs) in streaming applications such as multi-round dialogue, where long interactions are expected, is urgently needed but poses two major challenges. Firstly, during the decoding stage, caching previous tokens' Key and Value states (KV) consumes extensive memory. Secondly, popular LLMs cannot generalize to longer texts than the training sequence length. Window at\u2026",
+    "title": "Efficient Streaming Language Models with Attention Sinks"
+   },
+   {
+    "arxiv_id": "2510.06477",
+    "authors": [
+     "Enrique Queipo-de-Llano",
+     "\u00c1lvaro Arroyo",
+     "Federico Barbero",
+     "Xiaowen Dong"
+    ],
+    "published": "2025-10-07",
+    "summary": "Attention sinks and compression valleys have attracted significant attention as two puzzling phenomena in large language models, but have been studied in isolation. In this work, we present a surprising connection between attention sinks and compression valleys, tracing both to the formation of massive activations in the residual stream. We prove theoretically that massive activations necessarily\u2026",
+    "title": "Attention Sinks and Compression Valleys in LLMs are Two Sides of the Same Coin"
+   },
+   {
+    "arxiv_id": "2502.00919",
+    "authors": [
+     "Stephen Zhang",
+     "Mustafa Khan",
+     "Vardan Papyan"
+    ],
+    "published": "2025-02-02",
+    "summary": "Large language models (LLMs) often concentrate their attention on a few specific tokens referred to as attention sinks. Common examples include the first token, a prompt-independent sink, and punctuation tokens, which are prompt-dependent. While the tokens causing the sinks often lack direct semantic meaning, the presence of the sinks is critical for model performance, particularly under model co\u2026",
+    "title": "Attention Sinks: A 'Catch, Tag, Release' Mechanism for Embeddings"
+   },
+   {
+    "arxiv_id": "2410.10819",
+    "authors": [
+     "Guangxuan Xiao",
+     "Jiaming Tang",
+     "Jingwei Zuo",
+     "Junxian Guo"
+    ],
+    "published": "2024-10-14",
+    "summary": "Deploying long-context large language models (LLMs) is essential but poses significant computational and memory challenges. Caching all Key and Value (KV) states across all attention heads consumes substantial memory. Existing KV cache pruning methods either damage the long-context capabilities of LLMs or offer only limited efficiency improvements. In this paper, we identify that only a fraction \u2026",
+    "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads"
+   },
+   {
+    "arxiv_id": "2504.02732",
+    "authors": [
+     "Federico Barbero",
+     "\u00c1lvaro Arroyo",
+     "Xiangming Gu",
+     "Christos Perivolaropoulos"
+    ],
+    "published": "2025-04-03",
+    "summary": "Large Language Models (LLMs) tend to attend heavily to the first token in the sequence -- creating a so-called attention sink. Many works have studied this phenomenon in detail, proposing various ways to either leverage or alleviate it. Attention sinks have been connected to quantisation difficulties, security issues, and streaming attention. Yet, while many works have provided conditions in whic\u2026",
+    "title": "Why do LLMs attend to the first token?"
+   }
+  ]
+ },
+ "search_arxiv|draft model autoregressive decoding|5": {
+  "results": [
+   {
+    "arxiv_id": "2605.29707",
+    "authors": [
+     "Jianuo Huang",
+     "Yaojie Zhang",
+     "Qituan Zhang",
+     "Hao Lin"
+    ],
+    "published": "2026-05-28",
+    "summary": "Speculative decoding accelerates LLM inference by drafting multiple tokens and verifying them in parallel with the target model. However, its practical speedup is constrained by the trade-off between draft quality and drafting cost: autoregressive drafters model causal dependencies among draft tokens but incur sequential overhead, while parallel drafters reduce drafting cost but weaken intra-bloc\u2026",
+    "title": "Domino: Decoupling Causal Modeling from Autoregressive Drafting in Speculative Decoding"
+   },
+   {
+    "arxiv_id": "2608.13524",
+    "authors": [
+     "Tianyi Li",
+     "Yaxin Luo",
+     "Xinyi Shang",
+     "Zhiqiang Shen"
+    ],
+    "published": "2026-08-13",
+    "summary": "Speculative decoding losslessly accelerates autoregressive language models by verifying multiple draft tokens in parallel. Diffusion-based drafters further reduce proposal latency by predicting an entire token block in parallel, but their position-wise distributions are marginal rather than conditioned on tokens selected along each draft path. Existing recurrent correction incorporates causal inf\u2026",
+    "title": "DARTree: Speculative Diffusion Decoding with Autoregressive Draft Trees"
+   },
+   {
+    "arxiv_id": "2608.02123",
+    "authors": [
+     "Zixian Li",
+     "Tong Li",
+     "Chi Xie",
+     "Xiaohui Song"
+    ],
+    "published": "2026-08-03",
+    "summary": "Speculative decoding accelerates LLM inference only when drafted continuations survive target-model verification. Semi-autoregressive drafters such as DSpark predict an entire token block with one backbone forward and refine it with a lightweight Markov head. However, DSpark decodes this block as a single chain, so an early mismatch invalidates the remaining suffix and limits the benefit of large\u2026",
+    "title": "From Chains to Trees: Parent-Conditioned Drafting for Semi-Autoregressive Speculative Decoding"
+   },
+   {
+    "arxiv_id": "2612.06332",
+    "authors": [
+     "Zezhen Ding",
+     "Zean Han",
+     "Ruihan Lin",
+     "Jiheng Zhang"
+    ],
+    "published": "2026-11-05",
+    "summary": "Autoregressive large language model decoding advances one token per target-model step, leaving little parallel work within each request. Speculative decoding improves utilization by drafting multiple future tokens and verifying them together. However, the situation changes in large batches. Vanilla decoding already provides substantial parallelism across requests. Longer drafts then add work to t\u2026",
+    "title": "CORE-DRAFT: Cost-Reward Modeling for Draft Length Routing in Batched Speculative Decoding"
+   },
+   {
+    "arxiv_id": "2412.00061",
+    "authors": [
+     "Zhuofan Wen",
+     "Shangtong Gui",
+     "Yang Feng"
+    ],
+    "published": "2024-11-25",
+    "summary": "Inference acceleration of large language models (LLMs) has been put forward in many application scenarios and speculative decoding has shown its advantage in addressing inference acceleration. Speculative decoding usually introduces a draft model to assist the base LLM where the draft model produces drafts and the base LLM verifies the draft for acceptance or rejection. In this framework, the fin\u2026",
+    "title": "Speculative Decoding with CTC-based Draft Model for LLM Inference Acceleration"
+   }
+  ]
+ },
+ "search_arxiv|exact attention tiling gpu|5": {
+  "results": [
+   {
+    "arxiv_id": "2611.17930",
+    "authors": [
+     "Xuecheng Wu",
+     "Aichen Feng",
+     "Jinyan Chen",
+     "Qingjie Zhao"
+    ],
+    "published": "2026-11-13",
+    "summary": "Attention is essential for modeling spatio-temporal dependencies in video diffusion transformers, but its quadratic cost makes it a major inference bottleneck. Its high sparsity offers an opportunity to accelerate generation by focusing computation on important interactions. However, accuracy and execution favor different granularities: each query attends to its own key tokens, whereas GPU kernel\u2026",
+    "title": "Token2Tile: Token-Wise Sparse Attention with Tile Execution through a Low-Rank Space for Video DiTs"
+   },
+   {
+    "arxiv_id": "2609.24089",
+    "authors": [
+     "Anthony Givans",
+     "Michael Crawshaw",
+     "Mingrui Liu"
+    ],
+    "published": "2026-09-21",
+    "summary": "Transformer models built on the attention mechanism have become a central building block in modern deep learning, yet softmax attention remains a major bottleneck for long-context workloads. While FlashAttention makes the forward and first backward passes I/O-efficient, it does not support backward-over-backward (BoB), which enables exact differentiation through the backward pass for applications\u2026",
+    "title": "FlashBoB: I/O-Efficient Exact Backward-over-Backward for Softmax Attention"
+   },
+   {
+    "arxiv_id": "2611.06828",
+    "authors": [
+     "Gagik Amirkhanyan",
+     "Nuojin Cheng"
+    ],
+    "published": "2026-11-04",
+    "summary": "Gated-delta linear attention layers such as Gated DeltaNet (GDN), Kimi Delta Attention (KDA), and GDN-2 are tuned for GPUs, where small tensor-core tiles and fast vector registers make unpacked heads, per-channel decay rescaling, and per-value-head chunk solves cheap. On Google TPUs, which concentrate compute in wide $256 \\times 256$ systolic matrix units backed by a slower vector unit, direct po\u2026",
+    "title": "Systolic Linear Attention: Co-Designing Tile-Grouped Gated Delta Attention for TPUs"
+   },
+   {
+    "arxiv_id": "2205.14135",
+    "authors": [
+     "Tri Dao",
+     "Daniel Y. Fu",
+     "Stefano Ermon",
+     "Atri Rudra"
+    ],
+    "published": "2022-05-27",
+    "summary": "Transformers are slow and memory-hungry on long sequences, since the time and memory complexity of self-attention are quadratic in sequence length. Approximate attention methods have attempted to address this problem by trading off model quality to reduce the compute complexity, but often do not achieve wall-clock speedup. We argue that a missing principle is making attention algorithms IO-aware \u2026",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+   },
+   {
+    "arxiv_id": "2411.17720",
+    "authors": [
+     "Mohammadali Shakerdargah",
+     "Shan Lu",
+     "Chao Gao",
+     "Di Niu"
+    ],
+    "published": "2024-11-20",
+    "summary": "The advent of foundation models have revolutionized various fields, enabling unprecedented task accuracy and flexibility in computational linguistics, computer vision and other domains. Attention mechanism has become an essential component of foundation models, due to their superb capability of capturing correlations in a sequence. However, attention results in quadratic complexity in memory and \u2026",
+    "title": "MAS-Attention: Memory-Aware Stream Processing for Attention Acceleration on Resource-Constrained Edge Devices"
+   }
+  ]
+ },
  "search_arxiv|kv cache heavy-hitter tokens|5": {
   "results": [
    {
@@ -120,6 +307,130 @@
    }
   ]
  },
+ "search_arxiv|language model external api self-supervised|5": {
+  "results": [
+   {
+    "arxiv_id": "2412.00624",
+    "authors": [
+     "Yogesh Kulkarni",
+     "Pooyan Fazli"
+    ],
+    "published": "2024-12-01",
+    "summary": "Recent advances in video-large language models (Video-LLMs) have led to significant progress in video understanding. Current preference optimization methods often rely on proprietary APIs or human-annotated captions to generate preference data (i.e., pairs of model outputs ranked by quality or alignment with human judgment), which is then used to train models for video-language alignment. This ap\u2026",
+    "title": "VideoSAVi: Self-Aligned Video Language Models without Human Supervision"
+   },
+   {
+    "arxiv_id": "2302.04761",
+    "authors": [
+     "Timo Schick",
+     "Jane Dwivedi-Yu",
+     "Roberto Dess\u00ec",
+     "Roberta Raileanu"
+    ],
+    "published": "2023-02-09",
+    "summary": "Language models (LMs) exhibit remarkable abilities to solve new tasks from just a few examples or textual instructions, especially at scale. They also, paradoxically, struggle with basic functionality, such as arithmetic or factual lookup, where much simpler and smaller models excel. In this paper, we show that LMs can teach themselves to use external tools via simple APIs and achieve the best of\u2026",
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools"
+   },
+   {
+    "arxiv_id": "2506.16552",
+    "authors": [
+     "Fengyu Cai",
+     "Tong Chen",
+     "Xinran Zhao",
+     "Sihao Chen"
+    ],
+    "published": "2025-06-19",
+    "summary": "Dense retrievers play a vital role in accessing external and specialized knowledge to augment language models (LMs). Training dense retrievers typically requires annotated query-document pairs, which are costly to create and scarce in specialized domains (e.g., code) or in complex settings (e.g., requiring reasoning). These practical challenges have sparked growing interest in self-supervised ret\u2026",
+    "title": "Revela: Dense Retriever Learning via Language Modeling"
+   },
+   {
+    "arxiv_id": "2605.03871",
+    "authors": [
+     "Shuyue Stella Li",
+     "Rui Xin",
+     "Teng Xiao",
+     "Yike Wang"
+    ],
+    "published": "2026-05-05",
+    "summary": "Language models encode substantial evaluative knowledge from pretraining, yet current post-training methods rely on external supervision (human annotations, proprietary models, or scalar reward models) to produce reward signals. Each imposes a ceiling. Human judgment cannot supervise capabilities beyond its own, proprietary APIs create dependencies, and verifiable rewards cover only domains with \u2026",
+    "title": "EvoLM: Self-Evolving Language Models through Co-Evolved Discriminative Rubrics"
+   },
+   {
+    "arxiv_id": "2401.01780",
+    "authors": [
+     "Pierre Erbacher",
+     "Louis Falissar",
+     "Vincent Guigue",
+     "Laure Soulier"
+    ],
+    "published": "2024-01-03",
+    "summary": "While Large Language Models (LLM) are able to accumulate and restore knowledge, they are still prone to hallucination. Especially when faced with factual questions, LLM cannot only rely on knowledge stored in parameters to guarantee truthful and correct answers. Augmenting these models with the ability to search on external information sources, such as the web, is a promising approach to ground k\u2026",
+    "title": "Navigating Uncertainty: Optimizing API Dependency for Hallucination Reduction in Closed-Book Question Answering"
+   }
+  ]
+ },
+ "search_arxiv|low-rank update matrices llm|5": {
+  "results": [
+   {
+    "arxiv_id": "2309.02411",
+    "authors": [
+     "Bojia Zi",
+     "Xianbiao Qi",
+     "Lingzhi Wang",
+     "Jianan Wang"
+    ],
+    "published": "2023-09-05",
+    "summary": "In this paper, we present Delta-LoRA, which is a novel parameter-efficient approach to fine-tune large language models (LLMs). In contrast to LoRA and other low-rank adaptation methods such as AdaLoRA, Delta-LoRA not only updates the low-rank matrices $\\bA$ and $\\bB$, but also propagate the learning to the pre-trained weights $\\bW$ via updates utilizing the delta of the product of two low-rank ma\u2026",
+    "title": "Delta-LoRA: Fine-Tuning High-Rank Parameters with the Delta of Low-Rank Matrices"
+   },
+   {
+    "arxiv_id": "2602.17095",
+    "authors": [
+     "Chuiyang Meng",
+     "Ming Tang",
+     "Vincent W. S. Wong"
+    ],
+    "published": "2026-02-19",
+    "summary": "Parameter-efficient fine-tuning techniques such as low-rank adaptation (LoRA) enable large language models (LLMs) to adapt to downstream tasks efficiently. Federated learning (FL) further facilitates this process by enabling collaborative fine-tuning across distributed clients without sharing private data. However, the use of two separate low-rank matrices in LoRA for federated fine-tuning introd\u2026",
+    "title": "FLoRG: Federated Fine-tuning with Low-rank Gram Matrices and Procrustes Alignment"
+   },
+   {
+    "arxiv_id": "2602.12429",
+    "authors": [
+     "Paul Janson",
+     "Edouard Oyallon",
+     "Eugene Belilovsky"
+    ],
+    "published": "2026-02-12",
+    "summary": "Foundation models have achieved remarkable success, yet their growing parameter counts pose significant computational and memory challenges. Low-rank factorization offers a promising route to reduce training and inference costs, but the community lacks a stable recipe for training models from scratch using exclusively low-rank weights while matching the performance of the dense model. We demonstr\u2026",
+    "title": "Stabilizing Native Low-Rank LLM Pretraining"
+   },
+   {
+    "arxiv_id": "2601.22716",
+    "authors": [
+     "Pingzhi Tang",
+     "Ruijie Zhou",
+     "Fanxu Meng",
+     "Wenjie Pei"
+    ],
+    "published": "2026-01-30",
+    "summary": "Current quantization methods for LLMs predominantly rely on block-wise structures to maintain efficiency, often at the cost of representational flexibility. In this work, we demonstrate that element-wise quantization can be made as efficient as block-wise scaling while providing strictly superior expressive power by modeling the scaling manifold as continuous low-rank matrices ($S = BA$). We prop\u2026",
+    "title": "Breaking the Blocks: Continuous Low-Rank Decomposed Scaling for Unified LLM Quantization and Adaptation"
+   },
+   {
+    "arxiv_id": "2601.00566",
+    "authors": [
+     "Yueyan Dong",
+     "Minghui Xu",
+     "Qin Hu",
+     "Yinhao Xiao"
+    ],
+    "published": "2026-01-02",
+    "summary": "Low-Rank Adaptation (LoRA) has become a popular solution for fine-tuning large language models (LLMs) in federated settings, dramatically reducing update costs by introducing trainable low-rank matrices. However, when integrated with frameworks like FedIT, LoRA introduces a critical vulnerability: clients submit $A$ and $B$ matrices separately, while only their product $AB$ determines the model u\u2026",
+    "title": "Low Rank Comes with Low Security: Gradient Assembly Poisoning Attacks against Distributed LoRA-based LLM Systems"
+   }
+  ]
+ },
  "search_arxiv|paging-inspired memory manager llm kv cache|5": {
   "results": [
    {
@@ -145,6 +456,266 @@
     "published": "2023-09-12",
     "summary": "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically. When managed inefficiently, this memory can be significantly wasted by fragmentation and redundant duplication, limiting the batch size. To addres\u2026",
     "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+   }
+  ]
+ },
+ "search_arxiv|parametric seq2seq dense retriever wikipedia|5": {
+  "results": [
+   {
+    "arxiv_id": "2005.11401",
+    "authors": [
+     "Patrick Lewis",
+     "Ethan Perez",
+     "Aleksandra Piktus",
+     "Fabio Petroni"
+    ],
+    "published": "2020-05-22",
+    "summary": "Large pre-trained language models have been shown to store factual knowledge in their parameters, and achieve state-of-the-art results when fine-tuned on downstream NLP tasks. However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for\u2026",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+   }
+  ]
+ },
+ "search_arxiv|radixattention prefix reuse structured llm programs|5": {
+  "results": [
+   {
+    "arxiv_id": "2512.21309",
+    "authors": [
+     "Guopeng Li",
+     "Ruiqi Wu",
+     "Haisheng Tan"
+    ],
+    "published": "2025-12-24",
+    "summary": "Integrating large language models (LLMs) into personal assistants, like Xiao Ai and Blue Heart V, effectively enhances their ability to interact with humans, solve complex tasks, and manage IoT devices. Such assistants are also termed LLM-driven agents. Upon receiving user requests, the LLM-driven agent generates plans using an LLM, executes these plans through various tools, and then returns the\u2026",
+    "title": "A Plan Reuse Mechanism for LLM-Driven Agent"
+   },
+   {
+    "arxiv_id": "2502.04677",
+    "authors": [
+     "Gregory Dexter",
+     "Shao Tang",
+     "Ata Fatahi Baarzi",
+     "Qingquan Song"
+    ],
+    "published": "2025-02-07",
+    "summary": "The efficient deployment of large language models (LLMs) in online settings requires optimizing inference performance under stringent latency constraints, particularly the time-to-first-token (TTFT) and time-per-output-token (TPOT). This paper focuses on the query scheduling problem for LLM inference with prefix reuse, a technique that leverages shared prefixes across queries to reduce computatio\u2026",
+    "title": "LLM Query Scheduling with Prefix Reuse and Latency Constraints"
+   },
+   {
+    "arxiv_id": "2609.19657",
+    "authors": [
+     "Omkar Shewale",
+     "Deepak Kumar",
+     "Divakar Kumar Yadav"
+    ],
+    "published": "2026-09-17",
+    "summary": "Repeated prompt prefixes are increasingly common in LLM serving workloads, appearing in system prompts, templated retrieval-augmented generation pipelines, agent frameworks, and multi-turn conversations. Modern inference runtimes such as vLLM and TensorRT-LLM provide mechanisms for reusing previously computed KV-cache state across requests, yet it remains unclear when prefix reuse materially impr\u2026",
+    "title": "PrefixBench-H100: Characterizing Prefix Reuse and Time-to-First-Token in H100 LLM Serving"
+   },
+   {
+    "arxiv_id": "2606.05868",
+    "authors": [
+     " PSBC LLM Team",
+     " Huawei LLM Team",
+     "Ruihan Long",
+     "Junjie Wu"
+    ],
+    "published": "2026-06-04",
+    "summary": "Large language models (LLMs) drive significant financial innovations, yet their high-concurrency deployment is severely bottlenecked by KV cache memory overhead, which inflates infrastructure costs and throttles scalability. To address this, we propose YouZhi-LLM, a highly efficient financial LLM empowered by a comprehensive structural transition and training pipeline natively built on the Huawei\u2026",
+    "title": "YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition"
+   },
+   {
+    "arxiv_id": "2012.15240",
+    "authors": [
+     "Martin Mariusz Lester"
+    ],
+    "published": "2020-12-30",
+    "summary": "MiniJava is a subset of the object-oriented programming language Java. Standard ML is the canonical representative of the ML family of functional programming languages, which includes F# and OCaml. Different program analysis and verification tools and techniques have been developed for both Java-like and ML-like languages. Naturally, the tools developed for a particular language emphasise accurat\u2026",
+    "title": "Analysis of MiniJava Programs via Translation to ML"
+   }
+  ]
+ },
+ "search_arxiv|reasoning traces actions language model tools plans|5": {
+  "results": [
+   {
+    "arxiv_id": "2605.02411",
+    "authors": [
+     "Kyle Zheng",
+     "Han Zhang",
+     "Renliang Sun",
+     "Chenchen Ye"
+    ],
+    "published": "2026-05-04",
+    "summary": "Efficient reasoning is not only a matter of shortening an answer trace; for tool-using agents, it also depends on whether the agent is reasoning over the right action space. As API ecosystems scale to tens of thousands of endpoints, the semantic gap between user requests and tool documentation makes this problem concrete: static retrieval from the initial query can fail before planning begins, an\u2026",
+    "title": "FitText: Evolving Agent Tool Ecologies via Memetic Retrieval"
+   },
+   {
+    "arxiv_id": "2503.01908",
+    "authors": [
+     "Jiawei Zhang",
+     "Shuang Yang",
+     "Bo Li"
+    ],
+    "published": "2025-02-28",
+    "summary": "Large Language Model (LLM) agents equipped with external tools have become increasingly powerful for complex tasks such as web shopping, automated email replies, and financial trading. However, these advancements amplify the risks of adversarial attacks, especially when agents can access sensitive external functionalities. Nevertheless, manipulating LLM agents into performing targeted malicious a\u2026",
+    "title": "UDora: A Unified Red Teaming Framework against LLM Agents by Dynamically Hijacking Their Own Reasoning"
+   },
+   {
+    "arxiv_id": "2606.22953",
+    "authors": [
+     "Aman Mehta",
+     "Anupam Datta"
+    ],
+    "published": "2026-06-22",
+    "summary": "Context managers summarize or evict old messages so agents can operate beyond a finite window. This creates a reliability problem: removing history that still shapes the model's computation may change later actions, while retaining everything defeats compression. We study plans because agents create them early and are expected to use them later, yet behavioral success alone cannot reveal whether \u2026",
+    "title": "Plans Fade Fast: Why Context Management Is Load-Bearing for LLM Agents"
+   },
+   {
+    "arxiv_id": "2606.09071",
+    "authors": [
+     "Xiaofeng Lin",
+     "Yingxu Wang",
+     "Tung Sum Thomas Kwok",
+     "Daniel Guo"
+    ],
+    "published": "2026-06-08",
+    "summary": "Large language model (LLM) agents now solve complex tasks through long plan-and-execution traces, yet the ability to locate errors in a completed traces still lags far behind, especially in the \\emph{silent failure} regime. Existing approaches predict suspect steps via classifiers or LLM judges, or recover correct answers via retry, but none feed the intervention outcome back to \\emph{refine the \u2026",
+    "title": "REFLECT: Intervention-Supported Error Attribution for Silent Failures in LLM Agent Traces"
+   },
+   {
+    "arxiv_id": "2606.22485",
+    "authors": [
+     "Teodoro Baldazzi",
+     "Luigi Bellomarini",
+     "Andrea Coletta",
+     "Michela Iezzi"
+    ],
+    "published": "2026-06-21",
+    "summary": "Decision-making in real-world settings rarely follows a fixed script. Instead, it unfolds as a dynamic reasoning process in which the appropriate course of action evolves as new context and data become available. Traditional Business Process Management systems provide rigor, determinism, and auditability, yet they generally struggle to adapt their execution at runtime. Conversely, agentic systems\u2026",
+    "title": "VADAOrchestra: Neurosymbolic Orchestration of Adaptive Reasoning Workflows"
+   }
+  ]
+ },
+ "search_arxiv|recurrence self-attention sequence transduction|5": {
+  "results": [
+   {
+    "arxiv_id": "1908.10408",
+    "authors": [
+     "Vikas K. Garg",
+     "Inderjit S. Dhillon",
+     "Hsiang-Fu Yu"
+    ],
+    "published": "2019-08-27",
+    "summary": "The architecture of Transformer is based entirely on self-attention, and has been shown to outperform models that employ recurrence on sequence transduction tasks such as machine translation. The superior performance of Transformer has been attributed to propagating signals over shorter distances, between positions in the input and the output, compared to the recurrent architectures. We establish\u2026",
+    "title": "Multiresolution Transformer Networks: Recurrence is Not Essential for Modeling Hierarchical Structure"
+   },
+   {
+    "arxiv_id": "2502.05232",
+    "authors": [
+     "Adam Stooke",
+     "Rohit Prabhavalkar",
+     "Khe Chai Sim",
+     "Pedro Moreno Mengibar"
+    ],
+    "published": "2025-02-06",
+    "summary": "Modern systems for automatic speech recognition, including the RNN-Transducer and Attention-based Encoder-Decoder (AED), are designed so that the encoder is not required to alter the time-position of information from the audio sequence into the embedding; alignment to the final text output is processed during decoding. We discover that the transformer-based encoder adopted in recent years is actu\u2026",
+    "title": "Aligner-Encoders: Self-Attention Transformers Can Be Self-Transducers"
+   },
+   {
+    "arxiv_id": "1711.03905",
+    "authors": [
+     "Huan Song",
+     "Deepta Rajan",
+     "Jayaraman J. Thiagarajan",
+     "Andreas Spanias"
+    ],
+    "published": "2017-11-10",
+    "summary": "With widespread adoption of electronic health records, there is an increased emphasis for predictive models that can effectively deal with clinical time-series data. Powered by Recurrent Neural Network (RNN) architectures with Long Short-Term Memory (LSTM) units, deep neural networks have achieved state-of-the-art results in several clinical prediction tasks. Despite the success of RNNs, its sequ\u2026",
+    "title": "Attend and Diagnose: Clinical Time Series Analysis using Attention Models"
+   },
+   {
+    "arxiv_id": "1812.02825",
+    "authors": [
+     "Artit Wangperawong"
+    ],
+    "published": "2018-12-05",
+    "summary": "Mathematical expressions were generated, evaluated and used to train neural network models based on the transformer architecture. The expressions and their targets were analyzed as a character-level sequence transduction task in which the encoder and decoder are built on attention mechanisms. Three models were trained to understand and evaluate symbolic variables and expressions in mathematics: (\u2026",
+    "title": "Attending to Mathematical Language with Transformers"
+   },
+   {
+    "arxiv_id": "2007.08563",
+    "authors": [
+     "Bingbing Li",
+     "Santosh Pandey",
+     "Haowen Fang",
+     "Yanjun Lyv"
+    ],
+    "published": "2020-07-16",
+    "summary": "In natural language processing (NLP), the \"Transformer\" architecture was proposed as the first transduction model replying entirely on self-attention mechanisms without using sequence-aligned recurrent neural networks (RNNs) or convolution, and it achieved significant improvements for sequence to sequence tasks. The introduced intensive computation and storage of these pre-trained language repres\u2026",
+    "title": "FTRANS: Energy-Efficient Acceleration of Transformers using FPGA"
+   }
+  ]
+ },
+ "search_arxiv|step-by-step reasoning examples improves large language model|5": {
+  "results": [
+   {
+    "arxiv_id": "2501.03226",
+    "authors": [
+     "Beichen Zhang",
+     "Yuhong Liu",
+     "Xiaoyi Dong",
+     "Yuhang Zang"
+    ],
+    "published": "2025-01-06",
+    "summary": "Large language models (LLMs) have demonstrated impressive ability in solving complex mathematical problems with multi-step reasoning and can be further enhanced with well-designed in-context learning (ICL) examples. However, this potential is often constrained by two major challenges in ICL: granularity mismatch and irrelevant information. We observe that while LLMs excel at decomposing mathemati\u2026",
+    "title": "BoostStep: Boosting mathematical capability of Large Language Models via improved single-step reasoning"
+   },
+   {
+    "arxiv_id": "2206.02336",
+    "authors": [
+     "Yifei Li",
+     "Zeqi Lin",
+     "Shizhuo Zhang",
+     "Qiang Fu"
+    ],
+    "published": "2022-06-06",
+    "summary": "Few-shot learning is a challenging task that requires language models to generalize from limited examples. Large language models like GPT-3 and PaLM have made impressive progress in this area, but they still face difficulties in reasoning tasks such as GSM8K, a benchmark for arithmetic problems. To improve their reasoning skills, previous work has proposed to guide the language model with prompts\u2026",
+    "title": "Making Large Language Models Better Reasoners with Step-Aware Verifier"
+   },
+   {
+    "arxiv_id": "2410.08436",
+    "authors": [
+     "Zi'ou Zheng",
+     "Christopher Malon",
+     "Martin Renqiang Min",
+     "Xiaodan Zhu"
+    ],
+    "published": "2024-10-11",
+    "summary": "When performing complex multi-step reasoning tasks, the ability of Large Language Models (LLMs) to derive structured intermediate proof steps is important for ensuring that the models truly perform the desired reasoning and for improving models' explainability. This paper is centred around a focused study: whether the current state-of-the-art generalist LLMs can leverage the structures in a few e\u2026",
+    "title": "Exploring the Role of Reasoning Structures for Constructing Proofs in Multi-Step Natural Language Reasoning with Large Language Models"
+   },
+   {
+    "arxiv_id": "2210.00720",
+    "authors": [
+     "Yao Fu",
+     "Hao Peng",
+     "Ashish Sabharwal",
+     "Peter Clark"
+    ],
+    "published": "2022-10-03",
+    "summary": "We study the task of prompting large-scale language models to perform multi-step reasoning. Existing work shows that when prompted with a chain of thoughts (CoT), sequences of short sentences describing intermediate reasoning steps towards a final answer, large language models can generate new reasoning chains and predict answers for new inputs. A central question is which reasoning examples make\u2026",
+    "title": "Complexity-Based Prompting for Multi-Step Reasoning"
+   },
+   {
+    "arxiv_id": "2205.11916",
+    "authors": [
+     "Takeshi Kojima",
+     "Shixiang Shane Gu",
+     "Machel Reid",
+     "Yutaka Matsuo"
+    ],
+    "published": "2022-05-24",
+    "summary": "Pretrained large language models (LLMs) are widely used in many sub-fields of natural language processing (NLP) and generally known as excellent few-shot learners with task-specific exemplars. Notably, chain of thought (CoT) prompting, a recent technique for eliciting complex multi-step reasoning through step-by-step answer examples, achieved the state-of-the-art performances in arithmetics and s\u2026",
+    "title": "Large Language Models are Zero-Shot Reasoners"
    }
   ]
  }

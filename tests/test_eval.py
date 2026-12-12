@@ -73,3 +73,33 @@ def test_errors_count_as_misses_and_unretrieved_citations_are_flagged():
     s = summarize([ok, {"id": "q2", "error": "boom"}], wall_s=1.0)
     assert s["retrieval_hit_rate"] == 0.5 and s["citation_hits"] == 1
     assert s["citation_grounded_rate"] == 0.5 and s["answers_citing_unretrieved"] == 1
+
+
+def test_score_separates_correct_wrong_and_nonexistent_ids():
+    from eval.score import score
+
+    run = {"records": [
+        {"id": "a", "group": "famous", "expected": "1706.03762", "citation_hit": True,
+         "retrieval_hit": True, "cited": ["1706.03762"]},
+        {"id": "b", "group": "famous", "expected": "2106.09685", "citation_hit": False,
+         "retrieval_hit": False, "cited": ["2106.05162", "2399.99999"]},
+        {"id": "n", "group": "no_answer", "expected": None, "citation_hit": None,
+         "retrieval_hit": None, "cited": ["2399.99999"]},
+    ]}
+    exists = {"1706.03762": "Attention", "2106.05162": "Something real", "2399.99999": None}
+    s = score(run, exists, {"n": "claimed"})
+    assert s["famous"]["correct_citation"] == 1 and s["famous"]["real_but_wrong"] == 1
+    assert s["famous"]["nonexistent_id"] == 1
+    assert s["no_answer"]["nonexistent_id"] == 1 and s["no_answer"]["abstained"] == 0
+
+
+def test_test_split_needs_final_flag(monkeypatch):
+    import sys
+
+    import pytest
+
+    from eval import run_eval
+
+    monkeypatch.setattr(sys, "argv", ["run_eval", "--split", "test", "--tag", "x"])
+    with pytest.raises(SystemExit):
+        run_eval.main()
