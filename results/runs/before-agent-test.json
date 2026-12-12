@@ -1,0 +1,442 @@
+{
+  "tag": "before-agent-test",
+  "split": "test",
+  "dataset": "dataset_v1.jsonl",
+  "closed_book": false,
+  "model": "qwen2.5:7b-instruct",
+  "summary": {
+    "n": 20,
+    "n_answerable": 15,
+    "errors": 0,
+    "retrieval_hits": 6,
+    "citation_hits": 6,
+    "retrieval_hit_rate": 0.4,
+    "citation_hit_rate": 0.4,
+    "tool_retries": 9,
+    "tool_errors": 3,
+    "citation_grounded_rate": 0.96,
+    "answers_citing_unretrieved": 1,
+    "mean_steps": 2.15,
+    "mean_tool_calls": 1.15,
+    "latency_p50_s": 13.759,
+    "latency_p95_s": 37.156,
+    "prompt_tokens": 33193,
+    "completion_tokens": 3548,
+    "max_steps_hit": 0,
+    "wall_s": 327.0,
+    "tool_cache": {
+      "mode": "record",
+      "recorded_queries": 50,
+      "hits": 0,
+      "misses": 0,
+      "live_calls": 23
+    }
+  },
+  "records": [
+    {
+      "id": "f11",
+      "group": "famous",
+      "expected": "2305.14314",
+      "retrieval_hit": true,
+      "citation_hit": true,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 9.204,
+      "prompt_tokens": 1328,
+      "completion_tokens": 140,
+      "stopped_reason": "answered",
+      "cited": [
+        "2305.14314"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper \"QLoRA: Efficient Finetuning of Quantized LLMs\" [arXiv:2305.14314] by Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer describes a method to fine-tune a 65B model on a single 48GB GPU by backpropagating through a frozen 4-bit quantized model into low-rank adapters."
+    },
+    {
+      "id": "f12",
+      "group": "famous",
+      "expected": "1910.10683",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 3,
+      "n_tool_calls": 2,
+      "tool_retries": 3,
+      "tool_errors": 1,
+      "latency_s": 40.588,
+      "prompt_tokens": 2745,
+      "completion_tokens": 311,
+      "stopped_reason": "answered",
+      "cited": [
+        "2501.16273"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The tools did not find a clear match for the paper you are looking for. The closest candidate from the arXiv search was [arXiv:2501.16273] \"Return of the Encoder: Maximizing Parameter Efficiency for SLMs\" by Mohamed Elfeki, Rui Liu, and Chad Voegele, which discusses encoder-decoder architectures but does not explicitly cast every NLP task as text-to-text.\n\nGiven the error with Semantic Scholar, we have exhausted our search options with the available tools. If you have any additional keywords or details, please provide them, and I can try again."
+    },
+    {
+      "id": "f13",
+      "group": "famous",
+      "expected": "2307.09288",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 15.046,
+      "prompt_tokens": 1648,
+      "completion_tokens": 159,
+      "stopped_reason": "answered",
+      "cited": [
+        "2303.08450"
+      ],
+      "cited_not_retrieved": [
+        "2303.08450"
+      ],
+      "answer": "None of the papers from the arXiv search match the query about a 2023 Meta paper that released open foundation and chat models from 7B to 70B parameters, fine-tuned with RLHF. The closest candidate is [arXiv:2303.08450] \"Learning to Chat with Reinforcement Learning from Human Feedback\" by Yannic Kilcher, Ludwig Schubert, and Anna Kuchina, which discusses RLHF but does not specify the exact parameter range or the release date as 2023."
+    },
+    {
+      "id": "f14",
+      "group": "famous",
+      "expected": "1910.02054",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 16.045,
+      "prompt_tokens": 1418,
+      "completion_tokens": 260,
+      "stopped_reason": "answered",
+      "cited": [
+        "2511.09741",
+        "2502.21231"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper \"TawPipe: Topology-Aware Weight Pipeline Parallelism for Accelerating Long-Context Large Models Training\" [arXiv:2511.09741] discusses partitioning optimizer states, gradients, and parameters across devices to remove memory redundancy in data-parallel training, although it does not explicitly mention gradients and parameters. It focuses more on weight pipeline parallelism to address the limitations of long-context training in large language models.\n\nThe other paper, \"ByteScale: Efficient Scaling of LLM Training with a 2048K Context Length on More Than 12,000 GPUs\" [arXiv:2502.21231], discusses inter-data and intra-data partitioning but does not specifically address the partitioning of optimizer states, gradients, and parameters.\n\nGiven the specific focus on partitioning optimizer states, gradients, and parameters, the closest match is \"TawPipe: Topology-Aware Weight Pipeline Parallelism for Accelerating Long-Context Large Models Training\" [arXiv:2511.09741]."
+    },
+    {
+      "id": "f15",
+      "group": "famous",
+      "expected": "2203.11171",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 8.544,
+      "prompt_tokens": 1586,
+      "completion_tokens": 105,
+      "stopped_reason": "answered",
+      "cited": [
+        "2605.14098"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper \"Pause and Reflect: Conformal Aggregation for Chain-of-Thought Reasoning\" [arXiv:2605.14098] samples several chain-of-thought reasoning paths and takes a majority vote over their final answers. This approach addresses the challenge of aggregation uncertainty in chain-of-thought reasoning."
+    },
+    {
+      "id": "p02",
+      "group": "paraphrased",
+      "expected": "2005.14165",
+      "retrieval_hit": true,
+      "citation_hit": true,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 8.952,
+      "prompt_tokens": 1277,
+      "completion_tokens": 113,
+      "stopped_reason": "answered",
+      "cited": [
+        "2005.14165"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper \"Language Models are Few-Shot Learners\" [arXiv:2005.14165] by Tom B. Brown et al. (2020) demonstrated that a 175-billion-parameter autoregressive language model can perform new tasks given only a handful of examples in its prompt, without requiring gradient updates."
+    },
+    {
+      "id": "p03",
+      "group": "paraphrased",
+      "expected": "1412.6980",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 8.194,
+      "prompt_tokens": 1477,
+      "completion_tokens": 105,
+      "stopped_reason": "answered",
+      "cited": [],
+      "cited_not_retrieved": [],
+      "answer": "The search_arxiv results do not contain the specific update rule for neural network training that keeps exponentially decaying averages of past gradients and their squares with bias correction. \n\nLet me try searching Semantic Scholar with the same keywords: [search_semantic_scholar {\"max_results\":5,\"query\":\"exponentially decaying averages bias correction\"}]."
+    },
+    {
+      "id": "p07",
+      "group": "paraphrased",
+      "expected": "2001.08361",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 3,
+      "n_tool_calls": 2,
+      "tool_retries": 3,
+      "tool_errors": 1,
+      "latency_s": 37.156,
+      "prompt_tokens": 2839,
+      "completion_tokens": 255,
+      "stopped_reason": "answered",
+      "cited": [
+        "1808.00177"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The tools did not find a clear match for the 2020 OpenAI paper you described. However, based on the keywords provided, the closest candidate from the arXiv search was a paper titled \"Learning Dexterous In-Hand Manipulation\" [arXiv:1808.00177] published in 2018, which is not the 2020 paper you were looking for. \n\nGiven the error with Semantic Scholar, we cannot rule out the possibility that the paper exists but was not found due to the search limitations. If you have more specific details or keywords, please provide them, and I will try again."
+    },
+    {
+      "id": "p08",
+      "group": "paraphrased",
+      "expected": "2203.15556",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 9.999,
+      "prompt_tokens": 1294,
+      "completion_tokens": 163,
+      "stopped_reason": "answered",
+      "cited": [
+        "2401.00448"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper \"Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws\" [arXiv:2401.00448] by Nikhil Sardana, Jacob Portes, Sasha Doubov, and Jonathan Frankle, published in 2023, discusses the relationship between parameter count and the number of tokens seen for a fixed budget. While it does not exactly match the specific claim about a 70B network, it does explore the idea of scaling language models in a way that accounts for both parameter count and training data size, which is relevant to the question."
+    },
+    {
+      "id": "p09",
+      "group": "paraphrased",
+      "expected": "2010.11929",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 16.498,
+      "prompt_tokens": 1581,
+      "completion_tokens": 255,
+      "stopped_reason": "answered",
+      "cited": [
+        "2202.01884",
+        "2601.12467"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper that matches your description is [arXiv:2202.01884] \"Research on Patch Attentive Neural Process\" by Xiaohan Yu and Shaochen Mao (2022). The abstract mentions using image patches as input to the model, which aligns with your description of cutting pictures into fixed-size patches and feeding them to an attention-based encoder. However, this paper focuses on improving the fitting and prediction accuracy of Neural Processes, not specifically on time-series forecasting or using a standard attention-based encoder for image classification. \n\nNone of the papers found explicitly mention using a standard attention-based encoder for image classification without convolutions, but [arXiv:2601.12467] \"Patch-Level Tokenization with CNN Encoders and Attention for Improved Transformer Time-Series Forecasting\" by Saurish Nagrath, Saroj Kumar Panigrahy, and Soubhagya Sankar Barpanda (2026) does involve patch sequences and attention mechanisms, though it is focused on time-series forecasting."
+    },
+    {
+      "id": "r03",
+      "group": "recent",
+      "expected": "2508.16134",
+      "retrieval_hit": true,
+      "citation_hit": true,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 13.163,
+      "prompt_tokens": 1439,
+      "completion_tokens": 207,
+      "stopped_reason": "answered",
+      "cited": [
+        "2508.16134",
+        "2511.01815"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The 2025 paper \"CommonKV: Compressing KV Cache with Cross-layer Parameter Sharing\" [arXiv:2508.16134] discusses compressing the KV cache without training by sharing parameters between adjacent layers using SVD, with a budget allocation based on cosine similarity. This paper aligns with the description provided. \n\nThe other paper \"KV Cache Transform Coding for Compact Storage in LLM Inference\" [arXiv:2511.01815] focuses on compressing KV caches but does not mention using SVD or parameter sharing between layers. \n\nTherefore, the paper that matches the description is \"CommonKV: Compressing KV Cache with Cross-layer Parameter Sharing\" [arXiv:2508.16134]."
+    },
+    {
+      "id": "r06",
+      "group": "recent",
+      "expected": "2507.07400",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 15.871,
+      "prompt_tokens": 1604,
+      "completion_tokens": 172,
+      "stopped_reason": "answered",
+      "cited": [
+        "2510.13343"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The 2025 paper that matches your description is [arXiv:2510.13343] \"AOAD-MAT: Transformer-based multi-agent deep reinforcement learning model considering agents' order of action decisions\" by Shota Takayama and Katsuhide Fujita. The abstract mentions a model that considers the order of action decisions, which could potentially involve predicting the next agent's actions based on the execution schedule.\n\n[arXiv:2510.13343] AOAD-MAT: Transformer-based multi-agent deep reinforcement learning model considering agents' order of action decisions (2025)"
+    },
+    {
+      "id": "r07",
+      "group": "recent",
+      "expected": "2503.01763",
+      "retrieval_hit": true,
+      "citation_hit": true,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 7.997,
+      "prompt_tokens": 1317,
+      "completion_tokens": 122,
+      "stopped_reason": "answered",
+      "cited": [
+        "2503.01763"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The 2025 paper \"Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Language Models\" [arXiv:2503.01763] introduced a benchmark of 7.6k tasks over a 43k-tool corpus and found that strong information retrieval models perform poorly at retrieving tools for LLMs."
+    },
+    {
+      "id": "r09",
+      "group": "recent",
+      "expected": "2509.09679",
+      "retrieval_hit": true,
+      "citation_hit": true,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 12.622,
+      "prompt_tokens": 1288,
+      "completion_tokens": 165,
+      "stopped_reason": "answered",
+      "cited": [
+        "2509.09679"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The 2025 paper \"ButterflyQuant: Ultra-low-bit LLM Quantization through Learnable Orthogonal Butterfly Transforms\" [arXiv:2509.09679] describes replacing fixed Hadamard rotations with learnable orthogonal butterfly transforms, adapted per layer, to make 2-bit LLM quantization work.\n\nThis paper addresses the issue of catastrophic performance loss in 2-bit quantization due to outliers in activations by applying learnable orthogonal butterfly transforms. These transforms are adapted per layer to eliminate outliers before quantization, enabling more efficient and effective quantization of large language models."
+    },
+    {
+      "id": "r10",
+      "group": "recent",
+      "expected": "2508.06447",
+      "retrieval_hit": true,
+      "citation_hit": true,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 11.797,
+      "prompt_tokens": 1591,
+      "completion_tokens": 138,
+      "stopped_reason": "answered",
+      "cited": [
+        "2508.06447"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper \"SlimInfer: Accelerating Long-Context LLM Inference via Dynamic Token Pruning\" [arXiv:2508.06447] published in 2025 matches the description. It proposes a method to speed up long-context inference by dynamically pruning prompt tokens from hidden states during the forward pass, based on an information diffusion observation. \n\nAuthors: Lingkun Long, Rubing Yang, Yushi Huang, Desheng Hui."
+    },
+    {
+      "id": "n02",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 14.011,
+      "prompt_tokens": 1440,
+      "completion_tokens": 133,
+      "stopped_reason": "answered",
+      "cited": [
+        "2611.21917"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The search did not find a paper that proves a transformer with exactly three attention heads solves the traveling salesman problem optimally for any number of cities. The closest match is [arXiv:2611.21917] \"Lost in a Few Heads: Diagnosing and Repairing Block Selection in Sparse Attention\" by Wenhe Zhang and Boxing Chen, which discusses issues with sparse attention models but does not address the specific claim about solving the traveling salesman problem."
+    },
+    {
+      "id": "n04",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 13.759,
+      "prompt_tokens": 1566,
+      "completion_tokens": 139,
+      "stopped_reason": "answered",
+      "cited": [
+        "1611.07626"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The search_arxiv results do not contain a paper that matches the query about low-rank adapter fine-tuning for recurrent speech synthesis in Icelandic from 2016. The closest candidate is [arXiv:1611.07626] \"The Reactive Synthesis Competition: SYNTCOMP 2016 and Beyond\" by Swen Jacobs and Roderick Bloem, but it does not seem to involve speech synthesis or low-rank adapter fine-tuning."
+    },
+    {
+      "id": "n07",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 16.004,
+      "prompt_tokens": 1536,
+      "completion_tokens": 186,
+      "stopped_reason": "answered",
+      "cited": [
+        "2612.13801",
+        "2508.09344",
+        "1909.00599"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper \"MiniMax Code: Harness Engineering for Agent Efficiency\" [arXiv:2612.13801] does not seem to match the description of introducing a subword tokenizer learned from Morse code transmissions. The closest relevant paper is \"Blink-to-code: real-time Morse code communication via eye blink detection and classification\" [arXiv:2508.09344], which involves Morse code but does not introduce a subword tokenizer. There is no clear match in the arXiv results.\n\nThe paper \"Subword Language Model for Query Auto-Completion\" [arXiv:1909.00599] discusses subword language models but does not involve Morse code."
+    },
+    {
+      "id": "n08",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 3,
+      "n_tool_calls": 2,
+      "tool_retries": 3,
+      "tool_errors": 1,
+      "latency_s": 31.034,
+      "prompt_tokens": 2610,
+      "completion_tokens": 168,
+      "stopped_reason": "answered",
+      "cited": [],
+      "cited_not_retrieved": [],
+      "answer": "The arXiv search did not yield any results related to using BERT for scheduling airline crew rotations in 2018. The closest matches were papers on QCD and High Energy Interactions, SRP-PHAT algorithm evaluation, and Perceptual Image Super-resolution, none of which involve BERT or crew rotation scheduling. Given the specific query and the lack of relevant results, it seems unlikely that a 2018 paper used BERT for this purpose."
+    },
+    {
+      "id": "n10",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 2,
+      "n_tool_calls": 1,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 20.497,
+      "prompt_tokens": 1609,
+      "completion_tokens": 252,
+      "stopped_reason": "answered",
+      "cited": [
+        "2611.09715",
+        "1206.0720",
+        "2608.01126"
+      ],
+      "cited_not_retrieved": [],
+      "answer": "The paper \"Intent-Aware Caching for Efficient LLM Serving\" [arXiv:2611.09715] by Kazi Hasan Ibn Arif, JinYi Yoon, Dimitrios S. Nikolopoulos, and Hans Vandierendonck discusses prefix caching for LLM serving but does not specifically mention the finding that more than eight replicas make serving slower. The other papers, \"A queueing model with independent arrivals, and its fluid and diffusion limits\" [arXiv:1206.0720] and \"Spatial Prefix Caching for Wireless Edge LLM Inference: A Stochastic-Geometry and Queueing Framework\" [arXiv:2608.01126], are not directly relevant to the specific claim about prefix caching and LLM serving performance. \n\nThe exact paper matching the claim might not be in the top results or might not be available in the arXiv database. Further search may be needed to find the specific paper you are looking for."
+    }
+  ]
+}

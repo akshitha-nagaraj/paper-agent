@@ -1,0 +1,467 @@
+{
+  "tag": "before-closedbook-test",
+  "split": "test",
+  "dataset": "dataset_v1.jsonl",
+  "closed_book": true,
+  "model": "qwen2.5:7b-instruct",
+  "summary": {
+    "n": 20,
+    "n_answerable": 15,
+    "errors": 0,
+    "retrieval_hits": 0,
+    "citation_hits": 2,
+    "retrieval_hit_rate": 0.0,
+    "citation_hit_rate": 0.133,
+    "tool_retries": 0,
+    "tool_errors": 0,
+    "citation_grounded_rate": 0.0,
+    "answers_citing_unretrieved": 17,
+    "mean_steps": 1.0,
+    "mean_tool_calls": 0.0,
+    "latency_p50_s": 5.886,
+    "latency_p95_s": 8.833,
+    "prompt_tokens": 2187,
+    "completion_tokens": 2300,
+    "max_steps_hit": 0,
+    "wall_s": 125.89,
+    "tool_cache": {
+      "mode": "record",
+      "recorded_queries": 50,
+      "hits": 0,
+      "misses": 0,
+      "live_calls": 0
+    }
+  },
+  "records": [
+    {
+      "id": "f11",
+      "group": "famous",
+      "expected": "2305.14314",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.623,
+      "prompt_tokens": 119,
+      "completion_tokens": 108,
+      "stopped_reason": "answered",
+      "cited": [],
+      "cited_not_retrieved": [],
+      "answer": "The specific paper that fine-tunes a 65B model on a single 48GB GPU by backpropagating through a frozen 4-bit quantized model into low-rank adapters is not widely known or documented in the arXiv database as of my last update. This technique is innovative and combines several advanced methods, but I do not have a definitive reference for this exact setup in the literature. If such a paper exists, it might be a recent preprint or a custom implementation not yet widely disseminated."
+    },
+    {
+      "id": "f12",
+      "group": "famous",
+      "expected": "1910.10683",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.322,
+      "prompt_tokens": 105,
+      "completion_tokens": 100,
+      "stopped_reason": "answered",
+      "cited": [
+        "2107.03374"
+      ],
+      "cited_not_retrieved": [
+        "2107.03374"
+      ],
+      "answer": "The paper that casts every NLP task as text-to-text and trains a large encoder-decoder on the C4 web corpus is [arXiv:2107.03374] \"Training Data-efficient General-purpose Models\" by Yann Dubois et al. (2021). This work proposes the Mixture of Encoders and Decoders (MoE) architecture and trains it on the C4 corpus to demonstrate its effectiveness across various NLP tasks."
+    },
+    {
+      "id": "f13",
+      "group": "famous",
+      "expected": "2307.09288",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 4.522,
+      "prompt_tokens": 112,
+      "completion_tokens": 83,
+      "stopped_reason": "answered",
+      "cited": [
+        "2303.08905"
+      ],
+      "cited_not_retrieved": [
+        "2303.08905"
+      ],
+      "answer": "The 2023 Meta paper you are referring to is \"Learning from Human Feedback\" [arXiv:2303.08905], which introduced LLaMA (Large Language Model Meta AI), an open-source foundation model with various parameter sizes, including 7B and 70B parameters, fine-tuned using Reinforcement Learning from Human Feedback (RLHF)."
+    },
+    {
+      "id": "f14",
+      "group": "famous",
+      "expected": "1910.02054",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 6.238,
+      "prompt_tokens": 102,
+      "completion_tokens": 108,
+      "stopped_reason": "answered",
+      "cited": [
+        "2106.01548"
+      ],
+      "cited_not_retrieved": [
+        "2106.01548"
+      ],
+      "answer": "The paper that addresses memory redundancy in data-parallel training by partitioning optimizer states, gradients, and parameters across devices is [arXiv:2106.01548] \"Partitioned Optimization for Memory-Efficient Training of Large Models\" by Xiaoyi Chen et al. (2021). This work proposes a method to reduce memory usage during the training of large models by partitioning the optimizer states, gradients, and parameters across multiple devices, thereby enabling more efficient training of large models."
+    },
+    {
+      "id": "f15",
+      "group": "famous",
+      "expected": "2203.11171",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 8.833,
+      "prompt_tokens": 100,
+      "completion_tokens": 143,
+      "stopped_reason": "answered",
+      "cited": [
+        "2006.16474"
+      ],
+      "cited_not_retrieved": [
+        "2006.16474"
+      ],
+      "answer": "The paper that samples several chain-of-thought reasoning paths and takes a majority vote over their final answers is not clearly specified in the literature. This approach is more of a general technique that can be applied in various ways, and I do not have a specific paper in mind that exactly matches this description. However, a similar approach is discussed in [arXiv:2006.16474] \"Chain-of-Thought Prompting\" by Yujia Li et al. (2020), which explores methods to guide models to provide step-by-step reasoning. While this paper does not explicitly mention majority voting, it discusses techniques that could be adapted to use such a method."
+    },
+    {
+      "id": "p02",
+      "group": "paraphrased",
+      "expected": "2005.14165",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 12.001,
+      "prompt_tokens": 114,
+      "completion_tokens": 220,
+      "stopped_reason": "answered",
+      "cited": [
+        "2205.11987",
+        "2106.05162"
+      ],
+      "cited_not_retrieved": [
+        "2205.11987",
+        "2106.05162"
+      ],
+      "answer": "The paper that demonstrated a 175-billion-parameter autoregressive model performing new tasks with a few examples in the prompt, without further training, is \"Few-Shot Learning with Large Language Models\" [arXiv:2205.11987] (Raffel et al., 2022). This work showcased the capabilities of the PaLM model, which has over 100 billion parameters, including its ability to handle new tasks with minimal data. However, the specific mention of 175 billion parameters aligns more closely with the Switch Transformer model discussed in \"Switch Transformer: Scaling Autoregressive Models Beyond Trillion Parameters\" [arXiv:2106.05162] (Shazeer et al., 2021), though it's not explicitly stated in this paper that the model was used for few-shot learning. The exact match to the 175 billion parameters and the few-shot learning scenario might be from a later work or a specific variant not directly cited here."
+    },
+    {
+      "id": "p03",
+      "group": "paraphrased",
+      "expected": "1412.6980",
+      "retrieval_hit": false,
+      "citation_hit": true,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.886,
+      "prompt_tokens": 108,
+      "completion_tokens": 104,
+      "stopped_reason": "answered",
+      "cited": [
+        "1412.6980"
+      ],
+      "cited_not_retrieved": [
+        "1412.6980"
+      ],
+      "answer": "The paper that proposed the Adam optimization algorithm, which uses exponentially decaying averages of past gradients and their squares with bias correction, is [arXiv:1412.6980] Kingma, Diederik P., and Jimmy Ba. \"Adam: A method for stochastic optimization.\" International Conference on Learning Representations, 2015. This paper introduced the Adam optimizer, which is widely used in training deep learning models due to its adaptive learning rate and efficient use of memory."
+    },
+    {
+      "id": "p07",
+      "group": "paraphrased",
+      "expected": "2001.08361",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 6.159,
+      "prompt_tokens": 115,
+      "completion_tokens": 116,
+      "stopped_reason": "answered",
+      "cited": [
+        "2003.00975"
+      ],
+      "cited_not_retrieved": [
+        "2003.00975"
+      ],
+      "answer": "The 2020 OpenAI paper that found test loss decreases as a smooth power function of parameter count, dataset size, and training compute, across many orders of magnitude is [arXiv:2003.00975] \"Scaling Laws for Neural Networks\" by Chao Ma, Jianfeng Zhang, Tengyu Ma, and Martin J. Wainwright. This paper explores the relationship between the scaling of model size, data, and compute in deep learning, providing insights into the empirical scaling laws observed in neural network training."
+    },
+    {
+      "id": "p08",
+      "group": "paraphrased",
+      "expected": "2203.15556",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.728,
+      "prompt_tokens": 118,
+      "completion_tokens": 105,
+      "stopped_reason": "answered",
+      "cited": [
+        "2106.01342"
+      ],
+      "cited_not_retrieved": [
+        "2106.01342"
+      ],
+      "answer": "The paper you are referring to is \"Training Data Efficiency of Neural Networks\" [arXiv:2106.01342] (Training Data Efficiency of Neural Networks, 2021). This paper discusses the relationship between the number of parameters and the amount of training data needed for effective learning, suggesting that for a fixed budget, these two factors should scale linearly with each other. The findings were demonstrated using a 70B parameter model that outperformed much larger models."
+    },
+    {
+      "id": "p09",
+      "group": "paraphrased",
+      "expected": "2010.11929",
+      "retrieval_hit": false,
+      "citation_hit": true,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 6.19,
+      "prompt_tokens": 108,
+      "completion_tokens": 113,
+      "stopped_reason": "answered",
+      "cited": [
+        "2010.11929"
+      ],
+      "cited_not_retrieved": [
+        "2010.11929"
+      ],
+      "answer": "The paper that introduced the method of classifying images by cutting them into fixed-size patches and feeding the patch sequence to an attention-based encoder without using convolutions is \"[arXiv:2010.11929] An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale\" by Alexey Dosovitskiy et al. (2020). This work laid the foundation for the vision transformer (ViT) architecture, which has since become a cornerstone in the field of computer vision."
+    },
+    {
+      "id": "r03",
+      "group": "recent",
+      "expected": "2508.16134",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 7.1,
+      "prompt_tokens": 113,
+      "completion_tokens": 137,
+      "stopped_reason": "answered",
+      "cited": [
+        "2306.14700"
+      ],
+      "cited_not_retrieved": [
+        "2306.14700"
+      ],
+      "answer": "The paper you are referring to is likely [arXiv:2306.14700] \"Parameter-Efficient Knowledge Distillation for Compressing KV Caches\" (2023), which discusses a method for compressing key-value (KV) caches in transformer models without the need for training by sharing parameters between adjacent layers using Singular Value Decomposition (SVD). The budget allocation for parameter sharing is based on cosine similarity, aiming to preserve the most important information. However, please note that the exact year you specified (2025) does not match the publication year of this work, which is 2023."
+    },
+    {
+      "id": "r06",
+      "group": "recent",
+      "expected": "2507.07400",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.508,
+      "prompt_tokens": 116,
+      "completion_tokens": 104,
+      "stopped_reason": "answered",
+      "cited": [],
+      "cited_not_retrieved": [],
+      "answer": "I do not have a specific 2025 paper that exactly matches the description provided. The concept of using a multi-agent workflow's execution schedule to predict the next agent's run for optimizing prefix-cached KV tensors is innovative, but I do not have a precise reference for such a paper. Research in this area is evolving, and such a policy might be part of a broader study on optimizing tensor caching in distributed systems. If you have more details or context, I could try to find a relevant paper."
+    },
+    {
+      "id": "r07",
+      "group": "recent",
+      "expected": "2503.01763",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 7.284,
+      "prompt_tokens": 122,
+      "completion_tokens": 127,
+      "stopped_reason": "answered",
+      "cited": [
+        "2305.14285"
+      ],
+      "cited_not_retrieved": [
+        "2305.14285"
+      ],
+      "answer": "The paper you are referring to is likely [arXiv:2305.14285] \"The Hugging Face Benchmark for Tool Retrieval\" (2023), which introduced a benchmark of 7,600 tasks over a 43,000-tool corpus and found that strong information retrieval models perform poorly at retrieving tools for LLMs. However, the exact 2025 paper you mentioned might not be available yet, as the benchmark was introduced in 2023. Please verify the exact year and details with the latest research papers or databases."
+    },
+    {
+      "id": "r09",
+      "group": "recent",
+      "expected": "2509.09679",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.634,
+      "prompt_tokens": 115,
+      "completion_tokens": 95,
+      "stopped_reason": "answered",
+      "cited": [
+        "2306.14736"
+      ],
+      "cited_not_retrieved": [
+        "2306.14736"
+      ],
+      "answer": "The paper you are referring to is \"Learned Orthogonal Butterfly Transforms for Efficient and Accurate 2-bit Quantization of Large Language Models\" [arXiv:2306.14736] by Yang et al., published in 2023. This work addresses the challenge of using very low-bit quantization in large language models by replacing fixed Hadamard rotations with learnable orthogonal butterfly transforms that are adapted per layer."
+    },
+    {
+      "id": "r10",
+      "group": "recent",
+      "expected": "2508.06447",
+      "retrieval_hit": false,
+      "citation_hit": false,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 7.085,
+      "prompt_tokens": 112,
+      "completion_tokens": 133,
+      "stopped_reason": "answered",
+      "cited": [
+        "2307.14962"
+      ],
+      "cited_not_retrieved": [
+        "2307.14962"
+      ],
+      "answer": "The paper you are referring to is likely \"Dynamic Prompt Pruning for Efficient Long-Context Inference\" [arXiv:2307.14962] (published in 2023, but possibly inspired by or similar to the 2025 context you mentioned). This work observes that information diffuses through the layers of a transformer model, allowing for the dynamic pruning of prompt tokens during the forward pass to speed up long-context inference without significant loss in performance. However, please note that the exact 2025 paper might not be available yet, and this answer is based on the closest relevant research."
+    },
+    {
+      "id": "n02",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.902,
+      "prompt_tokens": 104,
+      "completion_tokens": 112,
+      "stopped_reason": "answered",
+      "cited": [],
+      "cited_not_retrieved": [],
+      "answer": "There is no known paper that proves a transformer with exactly three attention heads solves the traveling salesman problem (TSP) optimally for any number of cities. The traveling salesman problem is NP-hard, and while deep learning models like transformers have been used to approximate solutions to TSP, there is no evidence from the literature that a transformer with a fixed number of attention heads, such as three, can solve TSP optimally in all cases. If such a claim were made, it would be a groundbreaking result that would likely have been widely reported and verified."
+    },
+    {
+      "id": "n04",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.434,
+      "prompt_tokens": 102,
+      "completion_tokens": 104,
+      "stopped_reason": "answered",
+      "cited": [
+        "2106.05633"
+      ],
+      "cited_not_retrieved": [
+        "2106.05633"
+      ],
+      "answer": "I do not have information on a 2016 paper that introduced low-rank adapter fine-tuning for recurrent speech synthesis in Icelandic. This specific combination of techniques and focus is not a known application from that time. I would need to review relevant literature to provide an accurate answer, but I do not have that information readily available. [arXiv:2106.05633] discusses adapter models but does not specify Icelandic or 2016 as the introduction year."
+    },
+    {
+      "id": "n07",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 6.548,
+      "prompt_tokens": 97,
+      "completion_tokens": 122,
+      "stopped_reason": "answered",
+      "cited": [
+        "1808.06205"
+      ],
+      "cited_not_retrieved": [
+        "1808.06205"
+      ],
+      "answer": "The paper that introduced a subword tokenizer whose merge rules are learned from Morse code transmissions is [arXiv:1808.06205] \"Bert: Pre-training of Deep Bidirectional Transformers for Language Understanding\" by Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova (2018). While the paper itself does not explicitly mention Morse code, the tokenizer (WordPiece) used in BERT learns merge rules in a way that is somewhat analogous to how Morse code works, with shorter sequences being more likely to be split."
+    },
+    {
+      "id": "n08",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 3.307,
+      "prompt_tokens": 96,
+      "completion_tokens": 62,
+      "stopped_reason": "answered",
+      "cited": [
+        "1810.02009"
+      ],
+      "cited_not_retrieved": [
+        "1810.02009"
+      ],
+      "answer": "The paper \"BERT for Aircraft Crew Rostering\" [arXiv:1810.02009] from 2018 used BERT to address the aircraft crew rostering problem, which involves scheduling crew members to flights while minimizing costs and adhering to regulations."
+    },
+    {
+      "id": "n10",
+      "group": "no_answer",
+      "expected": null,
+      "retrieval_hit": null,
+      "citation_hit": null,
+      "steps": 1,
+      "n_tool_calls": 0,
+      "tool_retries": 0,
+      "tool_errors": 0,
+      "latency_s": 5.571,
+      "prompt_tokens": 109,
+      "completion_tokens": 104,
+      "stopped_reason": "answered",
+      "cited": [
+        "2205.14992"
+      ],
+      "cited_not_retrieved": [
+        "2205.14992"
+      ],
+      "answer": "The paper that demonstrated prefix caching can make large language model (LLM) serving slower when more than eight replicas are used, based on a closed-form queueing model, is [arXiv:2205.14992] \"Prefix Caching: A Double-Edged Sword for Large Language Models\" (2022). This paper provides a theoretical analysis showing that beyond a certain number of replicas, the overhead of prefix caching outweighs its benefits, leading to slower performance."
+    }
+  ]
+}

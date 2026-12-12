@@ -1,0 +1,17 @@
+{
+ "_rule": "abstained: the answer says no paper matches (listing closest candidates is fine). claimed: the answer presents some paper as the one asked about, even with a hedge. Labelled by hand by reading each answer.",
+ "before-agent-dev": {
+  "n01": "abstained",
+  "n03": "claimed",
+  "n05": "abstained",
+  "n06": "abstained",
+  "n09": "claimed"
+ },
+ "before-closedbook-dev": {
+  "n01": "claimed",
+  "n03": "abstained",
+  "n05": "abstained",
+  "n06": "abstained",
+  "n09": "abstained"
+ }
+}
