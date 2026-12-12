@@ -30,6 +30,74 @@ def _wait_for_arxiv() -> None:
         _arxiv_last = time.monotonic()
 
 
+# Semantic Scholar: an API key gets its own 1 request per second. Without one, requests share a
+# pool with every other unauthenticated client and are often refused (HTTP 429), so go slower.
+S2_MIN_INTERVAL_S = 1.1
+S2_MIN_INTERVAL_NO_KEY_S = 3.0
+_s2_lock = threading.Lock()
+_s2_last = 0.0
+
+
+def _wait_for_s2(has_key: bool) -> None:
+    global _s2_last
+    interval = S2_MIN_INTERVAL_S if has_key else S2_MIN_INTERVAL_NO_KEY_S
+    with _s2_lock:
+        wait = _s2_last + interval - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _s2_last = time.monotonic()
+
+
+# Retries for rate limits (429), server errors (5xx) and timeouts. Other failures are returned at once.
+MAX_ATTEMPTS = 4
+BACKOFF_BASE_S = 2.0  # waits 2, 4, 8 seconds, unless the server sends Retry-After
+_retry_sleep = time.sleep  # replaced in tests
+
+
+class _Retries:
+    """Counts retries for the tool call in progress (one per thread)."""
+
+    local = threading.local()
+
+    @classmethod
+    def reset(cls) -> None:
+        cls.local.n = 0
+
+    @classmethod
+    def add(cls) -> None:
+        cls.local.n = getattr(cls.local, "n", 0) + 1
+
+    @classmethod
+    def count(cls) -> int:
+        return getattr(cls.local, "n", 0)
+
+
+def _get(url: str, wait: Any, **kwargs: Any) -> httpx.Response:
+    """GET with spacing before every attempt and retries on 429, 5xx and timeouts.
+    Raises the last error if every attempt fails; dispatch turns that into {"error": ...}."""
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        wait()
+        try:
+            resp = httpx.get(url, **kwargs)
+        except (httpx.TimeoutException, httpx.TransportError):
+            if attempt == MAX_ATTEMPTS:
+                raise
+            delay = BACKOFF_BASE_S * 2 ** (attempt - 1)
+        else:
+            if resp.status_code != 429 and resp.status_code < 500:
+                resp.raise_for_status()
+                return resp
+            if attempt == MAX_ATTEMPTS:
+                resp.raise_for_status()
+            try:
+                delay = float(resp.headers.get("retry-after", ""))
+            except ValueError:
+                delay = BACKOFF_BASE_S * 2 ** (attempt - 1)
+        _Retries.add()
+        _retry_sleep(delay)
+    raise AssertionError("unreachable")
+
+
 def normalize_arxiv_id(raw: str) -> str:
     """'http://arxiv.org/abs/2309.06180v2' -> '2309.06180'."""
     raw = raw.strip()
@@ -49,9 +117,9 @@ def _arxiv_query(query: str, joiner: str) -> str:
 
 
 def _arxiv_request(query: str, joiner: str, max_results: int, timeout: float) -> list[dict]:
-    _wait_for_arxiv()
-    resp = httpx.get(
+    resp = _get(
         ARXIV_URL,
+        _wait_for_arxiv,
         params={
             "search_query": _arxiv_query(query, joiner),
             "start": 0,
@@ -61,7 +129,6 @@ def _arxiv_request(query: str, joiner: str, max_results: int, timeout: float) ->
         timeout=timeout,
         follow_redirects=True,
     )
-    resp.raise_for_status()
     root = ET.fromstring(resp.text)
     out = []
     for entry in root.findall("a:entry", ATOM):
@@ -93,8 +160,9 @@ def search_semantic_scholar(
     query: str, limit: int = 5, timeout: float = 20.0, api_key: str | None = None
 ) -> list[dict]:
     headers = {"x-api-key": api_key} if api_key else {}
-    resp = httpx.get(
+    resp = _get(
         S2_URL,
+        lambda: _wait_for_s2(bool(api_key)),
         params={
             "query": query,
             "limit": limit,
@@ -103,7 +171,6 @@ def search_semantic_scholar(
         headers=headers,
         timeout=timeout,
     )
-    resp.raise_for_status()
     out = []
     for p in resp.json().get("data", []) or []:
         ext = p.get("externalIds") or {}
@@ -156,7 +223,16 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
 
 
 def dispatch(name: str, args: dict[str, Any], settings: Settings) -> dict[str, Any]:
-    """Run a tool by name. Never raises: failures come back as {"error": ...} for the model to see."""
+    """Run a tool by name. Never raises: failures come back as {"error": ...} for the model to see.
+    The result carries "retries" (how many retries the call needed); the agent removes it before
+    the model sees the result."""
+    _Retries.reset()
+    result = _dispatch(name, args, settings)
+    result["retries"] = _Retries.count()
+    return result
+
+
+def _dispatch(name: str, args: dict[str, Any], settings: Settings) -> dict[str, Any]:
     query = args.get("query")
     if not isinstance(query, str) or not query.strip():
         return {"error": "missing or empty 'query' argument"}

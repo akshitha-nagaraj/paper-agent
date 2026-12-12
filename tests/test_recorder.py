@@ -29,7 +29,8 @@ def test_record_then_replay_hits_network_once(tmp_path, settings):
     # A fresh process in replay mode reads the file and never touches the network.
     rep = ToolRecorder(path, "replay")
     again = rep("search_arxiv", {"query": "Paged  Attention"}, settings)
-    assert again == first
+    # Same results; a replayed call reports no retries because it made no request.
+    assert again == {k: v for k, v in first.items() if k != "retries"}
     assert route.call_count == 1
     assert rep.stats()["hits"] == 1 and rep.stats()["misses"] == 0
 

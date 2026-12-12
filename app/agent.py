@@ -117,6 +117,8 @@ def _run_tool(tc: Any, settings: Settings, tool_runner: Callable, rid: str, step
         result: dict[str, Any] = {"error": "arguments were not valid JSON"}
     else:
         result = tool_runner(name, args, settings)
+    result = dict(result)
+    retries = result.pop("retries", 0)
     latency_ms = round((time.perf_counter() - t0) * 1000, 1)
     ok = "error" not in result
     record = {
@@ -126,6 +128,7 @@ def _run_tool(tc: Any, settings: Settings, tool_runner: Callable, rid: str, step
         "latency_ms": latency_ms,
         "ok": ok,
         "n_results": len(result.get("results", [])) if ok else 0,
+        "retries": retries,
     }
     log.info("tool.call", extra={"fields": {"request_id": rid, **record}})
     return result, record

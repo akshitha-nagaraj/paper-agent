@@ -62,7 +62,7 @@ class ToolRecorder:
         with self._lock:
             self.live_calls += 1
             if "error" not in result:
-                self._store[key] = result
+                self._store[key] = {k: v for k, v in result.items() if k != "retries"}
                 self._save()
         return result
 
