@@ -10,25 +10,39 @@ from typing import Any, Callable
 from openai import OpenAI
 
 from .config import Settings
-from .tools import TOOL_SCHEMAS, dispatch
+from .tools import dispatch, tool_schemas
 
 log = logging.getLogger("agent")
 
-# Deliberately long and byte-for-byte identical across requests: every request shares this prefix,
-# which is exactly the workload a prefix-cache-aware router is meant to exploit.
-SYSTEM_PROMPT = """You are a research assistant that finds and explains academic papers using two tools: search_arxiv and search_semantic_scholar.
+# Identical across requests (for a given tool set): every request shares this prefix, which is
+# exactly the workload a prefix-cache-aware router is meant to exploit.
+_PROMPT_HEAD = """You are a research assistant that finds and explains academic papers using these tools: {tools}.
 
 How to work:
 1. Turn the user's question into 2-5 specific keywords (method names, distinctive phrases). Do not pass the whole question as the query.
-2. Call search_arxiv first. If the results do not clearly contain the paper, try search_semantic_scholar or a differently worded arXiv query.
-3. Only claim a paper matches if its title or abstract in the tool results supports it. Never invent papers, authors, or arXiv IDs.
-4. You have a limited tool budget. Stop searching as soon as you can answer.
-
+2. Call search_arxiv first. Read every result, not just the first: the right paper is often not ranked first.
+3. A paper matches only if its title or abstract supports every specific detail in the question. A paper on a related topic is not a match.
+4. If no result matches, search again with different keywords. If you can guess words from the paper's title or name, use search_arxiv_titles.{s2_line}
+5. Never invent papers, authors, or arXiv IDs. You have a limited tool budget.
+"""
+_PROMPT_TAIL = """
 Answer format:
 - Start with a one or two sentence direct answer.
 - Cite every paper you rely on as [arXiv:<id>] using the ID from the tool results, with the title and year.
 - If the tools did not surface a confident match, say so plainly and list the closest candidates.
 """
+
+
+def build_system_prompt(settings: Settings) -> str:
+    names = [t["function"]["name"] for t in tool_schemas(settings)]
+    s2 = " search_semantic_scholar is another option when arXiv misses." if "search_semantic_scholar" in names else ""
+    return _PROMPT_HEAD.format(tools=", ".join(names), s2_line=s2) + _PROMPT_TAIL
+
+
+# The prompt with arXiv tools only (no Semantic Scholar key), kept for tests and the router use case.
+SYSTEM_PROMPT = build_system_prompt(Settings())
+
+VERIFY_PROMPT = """You check whether a paper is the one a question asks about. Reply with exactly YES or NO."""
 
 _CITED = re.compile(r"arxiv:\s*(\d{4}\.\d{4,5}|[a-z\-]+(?:\.[A-Za-z]{2})?/\d{7})", re.I)
 
@@ -53,6 +67,8 @@ class AgentResult:
     latency_s: float
     usage: dict[str, int]
     stopped_reason: str = "answered"  # or "max_steps"
+    verify_accepts: int = 0  # answers whose cited paper the check accepted
+    verify_rejects: int = 0  # answers sent back because the cited paper did not match
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -91,7 +107,7 @@ def _assistant_message(msg: Any, calls: list[Any]) -> dict[str, Any]:
 def _chat(client: Any, settings: Settings, messages: list[dict], usage: dict[str, int], allow_tools: bool):
     # The forced final answer sends no tools at all instead of tool_choice="none": Ollama ignores
     # tool_choice and kept returning a tool call with empty text (checked with qwen2.5:7b-instruct).
-    tool_args = {"tools": TOOL_SCHEMAS, "tool_choice": "auto"} if allow_tools else {}
+    tool_args = {"tools": tool_schemas(settings), "tool_choice": "auto"} if allow_tools else {}
     resp = client.chat.completions.create(
         model=settings.llm_model,
         messages=messages,
@@ -134,6 +150,39 @@ def _run_tool(tc: Any, settings: Settings, tool_runner: Callable, rid: str, step
     return result, record
 
 
+def _check_answer(question: str, answer: str, retrieved: dict[str, dict], client: Any,
+                  settings: Settings, usage: dict[str, int]) -> str | None:
+    """None to accept the answer, or feedback telling the model why it must keep looking.
+
+    Checks the first paper the answer cites, using the title and abstract snippet the search
+    already returned (no new request): a cited ID that no search returned is sent back, and so
+    is a paper that a separate yes/no question to the model says does not match. An answer that
+    cites nothing (for example "no matching paper was found") is accepted as is."""
+    cited = [m.group(1) for m in _CITED.finditer(answer)]
+    if not cited:
+        return None
+    first = cited[0]
+    paper = retrieved.get(first)
+    if paper is None:
+        return (f"You cited [arXiv:{first}], but none of your searches returned it. Only cite IDs from "
+                "the search results. Search again, or say that no matching paper was found.")
+    check = [
+        {"role": "system", "content": VERIFY_PROMPT},
+        {"role": "user", "content": (
+            f"Question: {question}\n\nPaper: {paper.get('title', '')}\n"
+            f"Abstract (start): {paper.get('summary', '')}\n\n"
+            "Is this paper exactly the one the question describes, matching every specific detail "
+            "(method, setting, and year if one is given)? Reply YES or NO.")},
+    ]
+    verdict = (_chat(client, settings, check, usage, allow_tools=False).content or "").strip().upper()
+    if verdict.startswith("YES"):
+        return None
+    return (f"Check failed: [arXiv:{first}] \"{paper.get('title', '')}\" does not match every detail of "
+            "the question. Look again at all the results, search again with different keywords, or use "
+            "search_arxiv_titles if you can guess the title. If nothing matches, say that no matching "
+            "paper was found.")
+
+
 def run_agent(
     question: str,
     *,
@@ -145,31 +194,61 @@ def run_agent(
     rid = request_id or uuid.uuid4().hex[:12]
     t_start = time.perf_counter()
     messages: list[dict[str, Any]] = [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": build_system_prompt(settings)},
         {"role": "user", "content": question},
     ]
     tool_log: list[dict[str, Any]] = []
-    retrieved: dict[str, None] = {}  # ordered set
+    retrieved: dict[str, dict] = {}  # arXiv ID -> the result record, in the order first seen
+    searched: set[tuple[str, str]] = set()
     usage = {"prompt_tokens": 0, "completion_tokens": 0}
     steps = 0
     stopped = "answered"
     answer = ""
+    accepts = rejects = 0
     log.info("agent.start", extra={"fields": {"request_id": rid, "question": question}})
 
-    for step in range(1, settings.max_steps + 1):
+    while True:
+        if steps >= settings.max_steps:
+            # Budget spent: force a final answer from what was retrieved, with no tools offered.
+            stopped = "max_steps"
+            steps += 1
+            messages.append({"role": "user", "content": (
+                "Tool budget exhausted. Answer now using only what you have already retrieved. "
+                "If none of those papers matches every detail of the question, say that no matching "
+                "paper was found and list the closest candidates.")})
+            answer = _chat(client, settings, messages, usage, allow_tools=False).content or ""
+            break
         steps += 1
         msg = _chat(client, settings, messages, usage, allow_tools=True)
         calls = getattr(msg, "tool_calls", None) or []
         if not calls:
             answer = msg.content or ""
-            break
+            feedback = None
+            if settings.verify and rejects < settings.max_verify_rejections:
+                feedback = _check_answer(question, answer, retrieved, client, settings, usage)
+            if feedback is None:
+                accepts += bool(_CITED.search(answer)) and settings.verify
+                break
+            rejects += 1
+            log.info("agent.verify_reject", extra={"fields": {"request_id": rid, "feedback": feedback}})
+            messages.append({"role": "assistant", "content": answer})
+            messages.append({"role": "user", "content": feedback})
+            continue
         messages.append(_assistant_message(msg, calls))
         for tc in calls:
-            result, record = _run_tool(tc, settings, tool_runner, rid, step)
+            key = (tc.function.name, " ".join(str(tc.function.arguments).lower().split()))
+            if key in searched:
+                # The same search again returns the same results; say so instead of repeating them.
+                result = {"error": "You already ran this exact search. Use different keywords or the other tool."}
+                record = {"step": steps, "name": tc.function.name, "args": tc.function.arguments,
+                          "latency_ms": 0.0, "ok": False, "n_results": 0, "retries": 0, "duplicate": True}
+            else:
+                searched.add(key)
+                result, record = _run_tool(tc, settings, tool_runner, rid, steps)
             tool_log.append(record)
             for r in result.get("results", []) if "error" not in result else []:
                 if r.get("arxiv_id"):
-                    retrieved[r["arxiv_id"]] = None
+                    retrieved.setdefault(r["arxiv_id"], r)
             messages.append(
                 {
                     "role": "tool",
@@ -177,18 +256,6 @@ def run_agent(
                     "content": _fit(result, settings.max_tool_chars),
                 }
             )
-    else:
-        # Budget spent while still calling tools: force a final answer from what we have.
-        stopped = "max_steps"
-        steps += 1
-        messages.append(
-            {
-                "role": "user",
-                "content": "Tool budget exhausted. Answer now using only what you have already retrieved.",
-            }
-        )
-        msg = _chat(client, settings, messages, usage, allow_tools=False)
-        answer = msg.content or ""
 
     cited = list(dict.fromkeys(m.group(1) for m in _CITED.finditer(answer)))
     result_obj = AgentResult(
@@ -201,6 +268,8 @@ def run_agent(
         latency_s=round(time.perf_counter() - t_start, 3),
         usage=usage,
         stopped_reason=stopped,
+        verify_accepts=accepts,
+        verify_rejects=rejects,
     )
     log.info(
         "agent.done",

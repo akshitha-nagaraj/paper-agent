@@ -17,6 +17,9 @@ class Settings:
     s2_api_key: str | None = None
     tool_cache_path: str | None = None  # set to record/replay tool results (see app/recorder.py)
     tool_cache_mode: str = "record"
+    # Check the paper an answer cites against the question before accepting the answer.
+    verify: bool = True
+    max_verify_rejections: int = 2
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -33,4 +36,5 @@ class Settings:
             s2_api_key=os.getenv("S2_API_KEY") or None,
             tool_cache_path=os.getenv("TOOL_CACHE") or None,
             tool_cache_mode=os.getenv("TOOL_CACHE_MODE", d.tool_cache_mode),
+            verify=os.getenv("VERIFY", "1") != "0",
         )

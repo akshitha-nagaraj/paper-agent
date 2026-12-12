@@ -45,7 +45,7 @@ def tool_call(name, arguments, call_id="call_1", prompt=10, completion=5):
 
 @pytest.fixture
 def settings():
-    return Settings(max_steps=3, llm_model="test-model")
+    return Settings(max_steps=3, llm_model="test-model", verify=False)
 
 
 ARXIV_ATOM = """<?xml version="1.0" encoding="UTF-8"?>

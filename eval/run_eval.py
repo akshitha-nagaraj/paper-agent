@@ -59,6 +59,8 @@ def evaluate_one(row: dict, client, settings: Settings, tool_runner=dispatch, ru
         "prompt_tokens": res.usage["prompt_tokens"],
         "completion_tokens": res.usage["completion_tokens"],
         "stopped_reason": res.stopped_reason,
+        "verify_accepts": res.verify_accepts,
+        "verify_rejects": res.verify_rejects,
         "cited": res.cited_arxiv_ids,
         # Cited IDs that no tool result contained: invented, or recalled from training data.
         "cited_not_retrieved": unretrieved,
@@ -87,6 +89,8 @@ def summarize(records: list[dict], wall_s: float) -> dict:
         "citation_hit_rate": round(cit / max(1, n_ans), 3),
         "tool_retries": sum(r.get("tool_retries", 0) for r in ok),
         "tool_errors": sum(r.get("tool_errors", 0) for r in ok),
+        "verify_rejects": sum(r.get("verify_rejects", 0) for r in ok),
+        "answers_with_a_verify_reject": sum(bool(r.get("verify_rejects")) for r in ok),
         # Share of all citations that some tool result actually returned.
         "citation_grounded_rate": round(
             (cited - sum(len(r.get("cited_not_retrieved", [])) for r in ok)) / cited, 3) if cited else None,
@@ -122,6 +126,7 @@ def to_markdown(tag: str, settings: Settings, concurrency: int, s: dict, cache: 
             f"| retrieval hits (answerable) | {s['retrieval_hits']}/{s['n_answerable']} ({s['retrieval_hit_rate']}) |",
             f"| citation hits (answerable) | {s['citation_hits']}/{s['n_answerable']} ({s['citation_hit_rate']}) |",
             f"| tool retries / failed tool calls | {s['tool_retries']} / {s['tool_errors']} |",
+            f"| answers sent back by the check (total rejections) | {s['answers_with_a_verify_reject']} ({s['verify_rejects']}) |",
             f"| citations found in tool results | {s['citation_grounded_rate']} |",
             f"| answers citing an ID no tool returned | {s['answers_citing_unretrieved']} |",
             f"| mean steps / tool calls | {s['mean_steps']} / {s['mean_tool_calls']} |",

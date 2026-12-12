@@ -76,7 +76,7 @@ def test_dispatch_validates_arguments():
 @respx.mock
 def test_dispatch_turns_http_failures_into_error_results():
     respx.get(tools.S2_URL).mock(return_value=httpx.Response(429))
-    out = tools.dispatch("search_semantic_scholar", {"query": "x"}, Settings())
+    out = tools.dispatch("search_semantic_scholar", {"query": "x"}, Settings(s2_api_key="k"))
     assert out == {"error": "search_semantic_scholar failed with HTTP 429", "retries": tools.MAX_ATTEMPTS - 1}
 
 
@@ -104,7 +104,7 @@ def test_rate_limited_call_is_retried_and_counted(settings):
         httpx.Response(429), httpx.Response(503),
         httpx.Response(200, json={"data": [{"title": "T", "externalIds": {"ArXiv": "2106.09685"}}]}),
     ])
-    out = tools.dispatch("search_semantic_scholar", {"query": "lora"}, settings)
+    out = tools.dispatch("search_semantic_scholar", {"query": "lora"}, Settings(s2_api_key="k"))
     assert route.call_count == 3
     assert out["retries"] == 2 and out["results"][0]["arxiv_id"] == "2106.09685"
 
@@ -112,7 +112,7 @@ def test_rate_limited_call_is_retried_and_counted(settings):
 @respx.mock
 def test_retries_give_up_with_an_error_not_an_exception(settings):
     respx.get(tools.S2_URL).mock(return_value=httpx.Response(429))
-    out = tools.dispatch("search_semantic_scholar", {"query": "lora"}, settings)
+    out = tools.dispatch("search_semantic_scholar", {"query": "lora"}, Settings(s2_api_key="k"))
     assert out["error"] == "search_semantic_scholar failed with HTTP 429"
     assert out["retries"] == tools.MAX_ATTEMPTS - 1
 
@@ -122,3 +122,19 @@ def test_client_errors_are_not_retried(settings):
     route = respx.get(tools.ARXIV_URL).mock(return_value=httpx.Response(400))
     out = tools.dispatch("search_arxiv", {"query": "x"}, settings)
     assert route.call_count == 1 and "HTTP 400" in out["error"] and out["retries"] == 0
+
+
+def test_semantic_scholar_is_offered_only_with_a_key():
+    names = lambda s: [t["function"]["name"] for t in tools.tool_schemas(s)]  # noqa: E731
+    assert names(Settings()) == ["search_arxiv", "search_arxiv_titles"]
+    assert "search_semantic_scholar" in names(Settings(s2_api_key="k"))
+    out = tools.dispatch("search_semantic_scholar", {"query": "x"}, Settings())
+    assert "not enabled" in out["error"]
+
+
+@respx.mock
+def test_title_search_uses_the_title_field(settings):
+    route = respx.get(tools.ARXIV_URL).mock(return_value=httpx.Response(200, text=ARXIV_ATOM))
+    out = tools.dispatch("search_arxiv_titles", {"query": "paged attention"}, settings)
+    assert route.calls[0].request.url.params["search_query"] == "ti:paged AND ti:attention"
+    assert out["results"][0]["arxiv_id"] == "2309.06180"

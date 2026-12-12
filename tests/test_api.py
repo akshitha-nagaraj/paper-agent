@@ -29,6 +29,7 @@ def test_ask_end_to_end_with_mocked_llm_and_arxiv():
         [
             tool_call("search_arxiv", '{"query": "paged attention"}'),
             answer("PagedAttention, 2023 [arXiv:2309.06180]."),
+            answer("YES"),  # the check that the cited paper matches the question
         ]
     )
     r = c.post("/ask", json={"question": "Which paper introduced PagedAttention?"})

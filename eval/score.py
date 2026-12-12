@@ -67,6 +67,8 @@ def score(run: dict, exists: dict[str, str | None], labels: dict[str, str]) -> d
             continue
         cited = r.get("cited", [])
         g["nonexistent_id"] += any(exists.get(c) is None for c in cited)
+        # Agent runs: a cited ID that no tool returned came from the model, not from a search.
+        g["cited_not_retrieved"] += bool(r.get("cited_not_retrieved"))
         if r["expected"] is None:
             label = labels.get(r["id"])
             g["abstained"] += label == "abstained"
@@ -81,6 +83,7 @@ def score(run: dict, exists: dict[str, str | None], labels: dict[str, str]) -> d
 def table(run: dict, scores: dict) -> str:
     agent = not run.get("closed_book")
     head = ["group", "n", "correct citation", "retrieval hit" if agent else None,
+            "cited an ID no search returned" if agent else None,
             "nonexistent ID cited", "real but wrong paper cited", "abstained (no-answer)"]
     head = [h for h in head if h]
     lines = [f"### {run['tag']} ({run['split']}, {'agent' if agent else 'closed-book'}, {run['model']})",
@@ -92,6 +95,7 @@ def table(run: dict, scores: dict) -> str:
         row = [g, str(n),
                f"{s.get('correct_citation', 0)}/{n}" if answerable else "",
                (f"{s.get('retrieval_hit', 0)}/{n}" if answerable else "") if agent else None,
+               f"{s.get('cited_not_retrieved', 0)}/{n}" if agent else None,
                f"{s.get('nonexistent_id', 0)}/{n}",
                f"{s.get('real_but_wrong', 0)}/{n}" if answerable else "",
                "" if answerable else (f"{s.get('abstained', 0)}/{n}"

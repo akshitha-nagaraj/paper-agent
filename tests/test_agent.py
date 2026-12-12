@@ -109,3 +109,51 @@ def test_closed_book_offers_no_tools(settings):
     res = run_closed_book("which paper?", client=client, settings=settings)
     assert "tools" not in client.calls[0]
     assert res.cited_arxiv_ids == ["2106.09685"] and res.retrieved_arxiv_ids == []
+
+
+def _verifying(settings):
+    from dataclasses import replace
+
+    return replace(settings, verify=True)
+
+
+def test_check_sends_back_a_paper_that_does_not_match(settings):
+    client = FakeClient([
+        tool_call("search_arxiv", '{"query": "x"}'),
+        answer("It is [arXiv:2309.06180]."),
+        answer("NO"),  # the check rejects it
+        answer("No matching paper was found."),  # the model gives up; nothing cited, accepted
+    ])
+    res = run_agent("q", client=client, settings=_verifying(settings), tool_runner=fake_tool_runner)
+    assert res.verify_rejects == 1 and res.cited_arxiv_ids == []
+    assert "Check failed" in client.calls[3]["messages"][-1]["content"]
+    assert "tools" not in client.calls[2]  # the check itself is a plain yes/no question
+
+
+def test_check_rejects_an_id_no_search_returned(settings):
+    client = FakeClient([
+        answer("It is [arXiv:1234.56789]."),  # no search at all
+        tool_call("search_arxiv", '{"query": "x"}'),
+        answer("It is [arXiv:2309.06180]."),
+        answer("YES"),
+    ])
+    res = run_agent("q", client=client, settings=_verifying(settings), tool_runner=fake_tool_runner)
+    assert res.verify_rejects == 1 and res.verify_accepts == 1
+    assert res.cited_arxiv_ids == ["2309.06180"]
+
+
+def test_repeated_search_is_not_run_twice(settings):
+    calls = []
+
+    def runner(name, args, s):
+        calls.append(args)
+        return {"results": []}
+
+    client = FakeClient([
+        tool_call("search_arxiv", '{"query": "x"}', call_id="a"),
+        tool_call("search_arxiv", '{"query":  "X"}', call_id="b"),
+        answer("No matching paper was found."),
+    ])
+    res = run_agent("q", client=client, settings=settings, tool_runner=runner)
+    assert len(calls) == 1 and res.tool_calls[1]["duplicate"] is True
+    assert "already ran this exact search" in client.calls[2]["messages"][-1]["content"]

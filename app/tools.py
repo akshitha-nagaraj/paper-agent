@@ -117,11 +117,15 @@ def _arxiv_query(query: str, joiner: str) -> str:
 
 
 def _arxiv_request(query: str, joiner: str, max_results: int, timeout: float) -> list[dict]:
+    return _arxiv_request_raw(_arxiv_query(query, joiner), max_results, timeout)
+
+
+def _arxiv_request_raw(search_query: str, max_results: int, timeout: float) -> list[dict]:
     resp = _get(
         ARXIV_URL,
         _wait_for_arxiv,
         params={
-            "search_query": _arxiv_query(query, joiner),
+            "search_query": search_query,
             "start": 0,
             "max_results": max_results,
             "sortBy": "relevance",
@@ -146,6 +150,19 @@ def _arxiv_request(query: str, joiner: str, max_results: int, timeout: float) ->
             }
         )
     return out
+
+
+def search_arxiv_titles(query: str, max_results: int = 5, timeout: float = 20.0) -> list[dict]:
+    """Like search_arxiv, but matches words in paper titles only (arXiv's ti: field). Ranks a known
+    paper far higher than a full-text search when the query contains words from its title."""
+    def ti_query(q: str, joiner: str) -> str:
+        terms = [t for t in re.split(r"\s+", q.strip()) if t][:8]
+        return f" {joiner} ".join(f"ti:{t}" for t in terms)
+
+    def request(joiner: str) -> list[dict]:
+        return _arxiv_request_raw(ti_query(query, joiner), max_results, timeout)
+
+    return request("AND") or request("OR")
 
 
 def search_arxiv(query: str, max_results: int = 5, timeout: float = 20.0) -> list[dict]:
@@ -194,6 +211,19 @@ _QUERY_PARAM = {
 }
 _COUNT_PARAM = {"type": "integer", "minimum": 1, "maximum": 10, "default": 5}
 
+_ARXIV_TITLES_SCHEMA = {
+    "type": "function",
+    "function": {
+        "name": "search_arxiv_titles",
+        "description": "Search arXiv paper titles only. Use when you can guess words from the paper's title or name (e.g. a method name). Returns the same fields as search_arxiv.",
+        "parameters": {
+            "type": "object",
+            "properties": {"query": _QUERY_PARAM, "max_results": _COUNT_PARAM},
+            "required": ["query"],
+        },
+    },
+}
+
 TOOL_SCHEMAS: list[dict[str, Any]] = [
     {
         "type": "function",
@@ -222,6 +252,16 @@ TOOL_SCHEMAS: list[dict[str, Any]] = [
 ]
 
 
+def tool_schemas(settings: Settings) -> list[dict[str, Any]]:
+    """Tools offered to the model. Semantic Scholar only with an API key: without one, requests
+    share a public pool and were mostly refused (HTTP 429) when this was tested on 2026-12-11."""
+    by_name = {t["function"]["name"]: t for t in TOOL_SCHEMAS}
+    tools = [by_name["search_arxiv"], _ARXIV_TITLES_SCHEMA]
+    if settings.s2_api_key:
+        tools.append(by_name["search_semantic_scholar"])
+    return tools
+
+
 def dispatch(name: str, args: dict[str, Any], settings: Settings) -> dict[str, Any]:
     """Run a tool by name. Never raises: failures come back as {"error": ...} for the model to see.
     The result carries "retries" (how many retries the call needed); the agent removes it before
@@ -243,7 +283,11 @@ def _dispatch(name: str, args: dict[str, Any], settings: Settings) -> dict[str, 
     try:
         if name == "search_arxiv":
             return {"results": search_arxiv(query, count, settings.http_timeout)}
+        if name == "search_arxiv_titles":
+            return {"results": search_arxiv_titles(query, count, settings.http_timeout)}
         if name == "search_semantic_scholar":
+            if not settings.s2_api_key:
+                return {"error": "search_semantic_scholar is not enabled (no S2_API_KEY)"}
             return {
                 "results": search_semantic_scholar(
                     query, count, settings.http_timeout, settings.s2_api_key
