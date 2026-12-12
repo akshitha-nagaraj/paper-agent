@@ -61,6 +61,7 @@ def evaluate_one(row: dict, client, settings: Settings, tool_runner=dispatch, ru
         "stopped_reason": res.stopped_reason,
         "verify_accepts": res.verify_accepts,
         "verify_rejects": res.verify_rejects,
+        "fell_back_to_first_answer": res.fell_back_to_first_answer,
         "cited": res.cited_arxiv_ids,
         # Cited IDs that no tool result contained: invented, or recalled from training data.
         "cited_not_retrieved": unretrieved,

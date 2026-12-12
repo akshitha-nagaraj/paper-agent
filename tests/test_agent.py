@@ -157,3 +157,30 @@ def test_repeated_search_is_not_run_twice(settings):
     res = run_agent("q", client=client, settings=settings, tool_runner=runner)
     assert len(calls) == 1 and res.tool_calls[1]["duplicate"] is True
     assert "already ran this exact search" in client.calls[2]["messages"][-1]["content"]
+
+
+def test_second_rejection_keeps_the_first_answer(settings):
+    client = FakeClient([
+        tool_call("search_arxiv", '{"query": "x"}', call_id="a"),
+        answer("It is [arXiv:2309.06180]."),
+        answer("NO"),
+        tool_call("search_arxiv", '{"query": "y"}', call_id="b"),
+        answer("Actually it is [arXiv:2309.06180] again, renamed."),
+        answer("NO"),
+    ])
+    res = run_agent("q", client=client, settings=_verifying(settings), tool_runner=fake_tool_runner)
+    assert res.verify_rejects == 2 and res.fell_back_to_first_answer
+    assert res.answer == "It is [arXiv:2309.06180]."
+
+
+def test_second_answer_that_abstains_is_kept(settings):
+    client = FakeClient([
+        tool_call("search_arxiv", '{"query": "x"}', call_id="a"),
+        answer("It is [arXiv:2309.06180]."),
+        answer("NO"),
+        tool_call("search_arxiv", '{"query": "y"}', call_id="b"),
+        answer("No matching paper was found. Closest is [arXiv:2309.06180]."),
+        answer("NO"),
+    ])
+    res = run_agent("q", client=client, settings=_verifying(settings), tool_runner=fake_tool_runner)
+    assert not res.fell_back_to_first_answer and res.answer.startswith("No matching paper")

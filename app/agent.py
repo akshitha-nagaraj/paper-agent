@@ -20,10 +20,9 @@ _PROMPT_HEAD = """You are a research assistant that finds and explains academic 
 
 How to work:
 1. Turn the user's question into 2-5 specific keywords (method names, distinctive phrases). Do not pass the whole question as the query.
-2. Call search_arxiv first. Read every result, not just the first: the right paper is often not ranked first.
-3. A paper matches only if its title or abstract supports every specific detail in the question. A paper on a related topic is not a match.
-4. If no result matches, search again with different keywords. If you can guess words from the paper's title or name, use search_arxiv_titles.{s2_line}
-5. Never invent papers, authors, or arXiv IDs. You have a limited tool budget.
+2. Call search_arxiv first. If the results do not clearly contain the paper, try search_arxiv_titles (if you can guess words from the title) or a differently worded query.{s2_line}
+3. Only claim a paper matches if its title or abstract in the tool results supports it. Never invent papers, authors, or arXiv IDs.
+4. You have a limited tool budget. Stop searching as soon as you can answer.
 """
 _PROMPT_TAIL = """
 Answer format:
@@ -42,7 +41,19 @@ def build_system_prompt(settings: Settings) -> str:
 # The prompt with arXiv tools only (no Semantic Scholar key), kept for tests and the router use case.
 SYSTEM_PROMPT = build_system_prompt(Settings())
 
-VERIFY_PROMPT = """You check whether a paper is the one a question asks about. Reply with exactly YES or NO."""
+VERIFY_PROMPT = """You check search results. Reply with exactly YES or NO."""
+# Tested offline on dev answers whose correctness was known (48 answer/paper pairs, 9 correct):
+# this wording accepted 7 of 9 correct papers and rejected 33 of 39 wrong ones. A stricter
+# "matches every detail" wording accepted only 2 of 9 correct papers.
+VERIFY_QUESTION = """Question: {question}
+
+Candidate paper: {title}
+Abstract (start, cut off): {summary}
+
+The abstract is cut off, so it may not mention everything. Could this candidate be the paper the question is asking about? Reply NO only if it is clearly about a different problem or setting, or if it contradicts a specific detail in the question. Otherwise reply YES."""
+
+# An answer that says no paper matches. The check's feedback asks for this wording.
+_ABSTAINS = re.compile(r"no matching paper|none of the (?:papers|results)|not (?:directly )?found", re.I)
 
 _CITED = re.compile(r"arxiv:\s*(\d{4}\.\d{4,5}|[a-z\-]+(?:\.[A-Za-z]{2})?/\d{7})", re.I)
 
@@ -68,7 +79,8 @@ class AgentResult:
     usage: dict[str, int]
     stopped_reason: str = "answered"  # or "max_steps"
     verify_accepts: int = 0  # answers whose cited paper the check accepted
-    verify_rejects: int = 0  # answers sent back because the cited paper did not match
+    verify_rejects: int = 0  # answers the check did not accept
+    fell_back_to_first_answer: bool = False  # the check rejected twice; the first answer was kept
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -169,18 +181,15 @@ def _check_answer(question: str, answer: str, retrieved: dict[str, dict], client
     check = [
         {"role": "system", "content": VERIFY_PROMPT},
         {"role": "user", "content": (
-            f"Question: {question}\n\nPaper: {paper.get('title', '')}\n"
-            f"Abstract (start): {paper.get('summary', '')}\n\n"
-            "Is this paper exactly the one the question describes, matching every specific detail "
-            "(method, setting, and year if one is given)? Reply YES or NO.")},
+            VERIFY_QUESTION.format(question=question, title=paper.get("title", ""),
+                                   summary=paper.get("summary", "")))},
     ]
     verdict = (_chat(client, settings, check, usage, allow_tools=False).content or "").strip().upper()
     if verdict.startswith("YES"):
         return None
-    return (f"Check failed: [arXiv:{first}] \"{paper.get('title', '')}\" does not match every detail of "
-            "the question. Look again at all the results, search again with different keywords, or use "
-            "search_arxiv_titles if you can guess the title. If nothing matches, say that no matching "
-            "paper was found.")
+    return (f"Check failed: [arXiv:{first}] \"{paper.get('title', '')}\" does not look like the paper the "
+            "question describes. Search again with different keywords, or use search_arxiv_titles if you "
+            "can guess words from the title. If nothing matches, say that no matching paper was found.")
 
 
 def run_agent(
@@ -205,6 +214,8 @@ def run_agent(
     stopped = "answered"
     answer = ""
     accepts = rejects = 0
+    first_answer: str | None = None  # the answer the check sent back, kept as a fallback
+    fell_back = False
     log.info("agent.start", extra={"fields": {"request_id": rid, "question": question}})
 
     while True:
@@ -223,12 +234,20 @@ def run_agent(
         calls = getattr(msg, "tool_calls", None) or []
         if not calls:
             answer = msg.content or ""
-            feedback = None
-            if settings.verify and rejects < settings.max_verify_rejections:
-                feedback = _check_answer(question, answer, retrieved, client, settings, usage)
-            if feedback is None:
-                accepts += bool(_CITED.search(answer)) and settings.verify
+            if not settings.verify:
                 break
+            feedback = _check_answer(question, answer, retrieved, client, settings, usage)
+            if feedback is None:
+                accepts += bool(_CITED.search(answer))
+                break
+            if first_answer is not None:
+                # Second rejection. Keep this answer only if it says nothing matches; otherwise the
+                # first answer, so a wrong rejection never costs a correct first answer.
+                rejects += 1
+                if not _ABSTAINS.search(answer):
+                    answer, fell_back = first_answer, True
+                break
+            first_answer = answer
             rejects += 1
             log.info("agent.verify_reject", extra={"fields": {"request_id": rid, "feedback": feedback}})
             messages.append({"role": "assistant", "content": answer})
@@ -270,6 +289,7 @@ def run_agent(
         stopped_reason=stopped,
         verify_accepts=accepts,
         verify_rejects=rejects,
+        fell_back_to_first_answer=fell_back,
     )
     log.info(
         "agent.done",

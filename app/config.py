@@ -19,7 +19,6 @@ class Settings:
     tool_cache_mode: str = "record"
     # Check the paper an answer cites against the question before accepting the answer.
     verify: bool = True
-    max_verify_rejections: int = 2
 
     @classmethod
     def from_env(cls) -> "Settings":

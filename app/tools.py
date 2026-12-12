@@ -162,7 +162,8 @@ def search_arxiv_titles(query: str, max_results: int = 5, timeout: float = 20.0)
     def request(joiner: str) -> list[dict]:
         return _arxiv_request_raw(ti_query(query, joiner), max_results, timeout)
 
-    return request("AND") or request("OR")
+    # No OR fallback: OR over title words returns loosely related papers, which the model then cites.
+    return request("AND")
 
 
 def search_arxiv(query: str, max_results: int = 5, timeout: float = 20.0) -> list[dict]:
