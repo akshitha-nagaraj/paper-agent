@@ -60,6 +60,69 @@
    }
   ]
  },
+ "search_arxiv_titles|chatbot classification reinforcement learning pair response simple loss|5": {
+  "results": [
+   {
+    "arxiv_id": "1709.02349",
+    "authors": [
+     "Iulian V. Serban",
+     "Chinnadhurai Sankar",
+     "Mathieu Germain",
+     "Saizheng Zhang"
+    ],
+    "published": "2017-09-07",
+    "summary": "We present MILABOT: a deep reinforcement learning chatbot developed by the Montreal Institute for Learning Algorithms (MILA) for the Amazon Alexa Prize competition. MILABOT is capable of conversing with humans on popular small talk topics through both speech and text. The system consists of an ensemble of natural language generation and retrieval models, including template-based models, bag-of-wo\u2026",
+    "title": "A Deep Reinforcement Learning Chatbot"
+   },
+   {
+    "arxiv_id": "2401.06800",
+    "authors": [
+     "Mandar Kulkarni",
+     "Praveen Tangarajan",
+     "Kyung Kim",
+     "Anusua Trivedi"
+    ],
+    "published": "2024-01-10",
+    "summary": "With the advent of Large Language Models (LLM), conversational assistants have become prevalent for domain use cases. LLMs acquire the ability to contextual question answering through training, and Retrieval Augmented Generation (RAG) further enables the bot to answer domain-specific questions. This paper describes a RAG-based approach for building a chatbot that answers user's queries using Freq\u2026",
+    "title": "Reinforcement Learning for Optimizing RAG for Domain Chatbots"
+   },
+   {
+    "arxiv_id": "1908.10422",
+    "authors": [
+     "Heriberto Cuay\u00e1huitl",
+     "Donghyeon Lee",
+     "Seonghan Ryu",
+     "Yongjin Cho"
+    ],
+    "published": "2019-08-27",
+    "summary": "Trainable chatbots that exhibit fluent and human-like conversations remain a big challenge in artificial intelligence. Deep Reinforcement Learning (DRL) is promising for addressing this challenge, but its successful application remains an open question. This article describes a novel ensemble-based approach applied to value-based DRL chatbots, which use finite action sets as a form of meaning rep\u2026",
+    "title": "Ensemble-Based Deep Reinforcement Learning for Chatbots"
+   },
+   {
+    "arxiv_id": "1801.06700",
+    "authors": [
+     "Iulian V. Serban",
+     "Chinnadhurai Sankar",
+     "Mathieu Germain",
+     "Saizheng Zhang"
+    ],
+    "published": "2018-01-20",
+    "summary": "We present MILABOT: a deep reinforcement learning chatbot developed by the Montreal Institute for Learning Algorithms (MILA) for the Amazon Alexa Prize competition. MILABOT is capable of conversing with humans on popular small talk topics through both speech and text. The system consists of an ensemble of natural language generation and retrieval models, including neural network and template-base\u2026",
+    "title": "A Deep Reinforcement Learning Chatbot (Short Version)"
+   },
+   {
+    "arxiv_id": "2005.11729",
+    "authors": [
+     "Jianfeng Liu",
+     "Feiyang Pan",
+     "Ling Luo"
+    ],
+    "published": "2020-05-24",
+    "summary": "A chatbot that converses like a human should be goal-oriented (i.e., be purposeful in conversation), which is beyond language generation. However, existing dialogue systems often heavily rely on cumbersome hand-crafted rules or costly labelled datasets to reach the goals. In this paper, we propose Goal-oriented Chatbots (GoChat), a framework for end-to-end training chatbots to maximize the longte\u2026",
+    "title": "GoChat: Goal-oriented Chatbots with Hierarchical Reinforcement Learning"
+   }
+  ]
+ },
  "search_arxiv_titles|draft model autoregressive decoding verify|5": {
   "results": [
    {
@@ -239,6 +302,126 @@
     "published": "2026-10-06",
     "summary": "Most KV-cache eviction methods ask, in effect, which memory appeared important while reading the prompt? We instead ask which memory will matter while answering? Since decoding queries are unavailable at eviction time, prior future-aware methods rely on pseudo-responses or synthetic future-query estimates. We cast fixed-budget future-aware eviction as distributional estimation over plausible mode\u2026",
     "title": "Monte Carlo Estimation for KV Cache Eviction"
+   }
+  ]
+ },
+ "search_arxiv_titles|fine-tuned gpt-3 labeler demonstrations ppo 1.3b|5": {
+  "results": [
+   {
+    "arxiv_id": "2108.03502",
+    "authors": [
+     "Alexandr Nikolich",
+     "Arina Puchkova"
+    ],
+    "published": "2021-08-07",
+    "summary": "Automatic summarization techniques aim to shorten and generalize information given in the text while preserving its core message and the most relevant ideas. This task can be approached and treated with a variety of methods, however, not many attempts have been made to produce solutions specifically for the Russian language despite existing localizations of the state-of-the-art models. In this pa\u2026",
+    "title": "Fine-tuning GPT-3 for Russian Text Summarization"
+   },
+   {
+    "arxiv_id": "2307.16382",
+    "authors": [
+     "Albert Yu Sun",
+     "Eliott Zemour",
+     "Arushi Saxena",
+     "Udith Vaidyanathan"
+    ],
+    "published": "2023-07-31",
+    "summary": "Machine learning practitioners often fine-tune generative pre-trained models like GPT-3 to improve model performance at specific tasks. Previous works, however, suggest that fine-tuned machine learning models memorize and emit sensitive information from the original fine-tuning dataset. Companies such as OpenAI offer fine-tuning services for their models, but no prior work has conducted a memoriz\u2026",
+    "title": "Does fine-tuning GPT-3 with the OpenAI API leak personally-identifiable information?"
+   },
+   {
+    "arxiv_id": "2108.13487",
+    "authors": [
+     "Shuohang Wang",
+     "Yang Liu",
+     "Yichong Xu",
+     "Chenguang Zhu"
+    ],
+    "published": "2021-08-30",
+    "summary": "Data annotation is a time-consuming and labor-intensive process for many NLP tasks. Although there exist various methods to produce pseudo data labels, they are often task-specific and require a decent amount of labeled data to start with. Recently, the immense language model GPT-3 with 175 billion parameters has achieved tremendous improvement across many few-shot learning tasks. In this paper, \u2026",
+    "title": "Want To Reduce Labeling Cost? GPT-3 Can Help"
+   },
+   {
+    "arxiv_id": "2509.14271",
+    "authors": [
+     "Gustavo Sandoval",
+     "Denys Fenchenko",
+     "Junyao Chen"
+    ],
+    "published": "2025-09-15",
+    "summary": "This paper documents early research conducted in 2022 on defending against prompt injection attacks in large language models, providing historical context for the evolution of this critical security domain. This research focuses on two adversarial attacks against Large Language Models (LLMs): prompt injection and goal hijacking. We examine how to construct these attacks, test them on various LLMs\u2026",
+    "title": "Early Approaches to Adversarial Fine-Tuning for Prompt Injection Defense: A 2022 Study of GPT-3 and Contemporary Models"
+   },
+   {
+    "arxiv_id": "2405.02817",
+    "authors": [
+     "Huanjun Kong"
+    ],
+    "published": "2024-05-05",
+    "summary": "This paper introduces a multi-stage manual annotation calibrated by the scaling law, offering a high-quality Supervised Fine-Tuning data acquisition method for environments with constrained resources like GPU poor, limited GPT access, and funding restrictions. We have preprocessed 58k authentic chat data and manually annotated 2.3k questions. After this, we conducted fine-tuning on Qwen models, r\u2026",
+    "title": "Labeling supervised fine-tuning data with the scaling law"
+   }
+  ]
+ },
+ "search_arxiv_titles|identity shortcut connections deep convolutional networks|5": {
+  "results": [
+   {
+    "arxiv_id": "1710.00974",
+    "authors": [
+     "Yujian Li",
+     "Ting Zhang",
+     "Zhaoying Liu",
+     "Haihe Hu"
+    ],
+    "published": "2017-10-03",
+    "summary": "It is well accepted that convolutional neural networks play an important role in learning excellent features for image classification and recognition. However, in tradition they only allow adjacent layers connected, limiting integration of multi-scale information. To further improve their performance, we present a concatenating framework of shortcut convolutional neural networks. This framework c\u2026",
+    "title": "A concatenating framework of shortcut convolutional neural networks"
+   },
+   {
+    "arxiv_id": "2004.07780",
+    "authors": [
+     "Robert Geirhos",
+     "J\u00f6rn-Henrik Jacobsen",
+     "Claudio Michaelis",
+     "Richard Zemel"
+    ],
+    "published": "2020-04-16",
+    "summary": "Deep learning has triggered the current rise of artificial intelligence and is the workhorse of today's machine intelligence. Numerous success stories have rapidly spread all over science, industry and society, but its limitations have only recently come into focus. In this perspective we seek to distill how many of deep learning's problems can be seen as different symptoms of the same underlying\u2026",
+    "title": "Shortcut Learning in Deep Neural Networks"
+   },
+   {
+    "arxiv_id": "2510.26560",
+    "authors": [
+     "Nikita Tsoy",
+     "Nikola Konstantinov"
+    ],
+    "published": "2025-10-30",
+    "summary": "Shortcuts, spurious rules that perform well during training but fail to generalize, present a major challenge to the reliability of deep networks (Geirhos et al., 2020). However, the impact of shortcuts on feature representations remains understudied, obstructing the design of principled shortcut-mitigation methods. To overcome this limitation, we investigate the layer-wise localization of shortc\u2026",
+    "title": "On Measuring Localization of Shortcuts in Deep Networks"
+   },
+   {
+    "arxiv_id": "1812.10902",
+    "authors": [
+     "Matthew Q. Hill",
+     "Connor J. Parde",
+     "Carlos D. Castillo",
+     "Y. Ivette Colon"
+    ],
+    "published": "2018-12-28",
+    "summary": "Real-world face recognition requires an ability to perceive the unique features of an individual face across multiple, variable images. The primate visual system solves the problem of image invariance using cascades of neurons that convert images of faces into categorical representations of facial identity. Deep convolutional neural networks (DCNNs) also create generalizable face representations,\u2026",
+    "title": "Deep Convolutional Neural Networks in the Face of Caricature: Identity and Image Revealed"
+   },
+   {
+    "arxiv_id": "1909.04653",
+    "authors": [
+     "Tianyi Liu",
+     "Minshuo Chen",
+     "Mo Zhou",
+     "Simon S. Du"
+    ],
+    "published": "2019-09-10",
+    "summary": "Residual Network (ResNet) is undoubtedly a milestone in deep learning. ResNet is equipped with shortcut connections between layers, and exhibits efficient training using simple first order algorithms. Despite of the great empirical success, the reason behind is far from being well understood. In this paper, we study a two-layer non-overlapping convolutional ResNet. Training such a network require\u2026",
+    "title": "Towards Understanding the Importance of Shortcut Connections in Residual Networks"
    }
   ]
  },
@@ -427,6 +610,67 @@
     "published": "2023-04-28",
     "summary": "Knowledge-intensive language tasks (KILTs) benefit from retrieving high-quality relevant contexts from large external knowledge corpora. Learning task-specific retrievers that return relevant contexts at an appropriate level of semantic granularity, such as a document retriever, passage retriever, sentence retriever, and entity retriever, may help to achieve better performance on the end-to-end t\u2026",
     "title": "A Unified Generative Retriever for Knowledge-Intensive Language Tasks via Prompt Learning"
+   }
+  ]
+ },
+ "search_arxiv_titles|picture encoder text encoder 400 million contrastive objective zero-shot classification|5": {
+  "results": [
+   {
+    "arxiv_id": "2501.07111",
+    "authors": [
+     "Junlong Liu",
+     "Yue Ma",
+     "Ruihui Zhao",
+     "Junhao Zheng"
+    ],
+    "published": "2025-01-13",
+    "summary": "Reranker models aim to re-rank the passages based on the semantics similarity between the given query and passages, which have recently received more attention due to the wide application of the Retrieval-Augmented Generation. Most previous methods apply pointwise encoding, meaning that it can only encode the context of the query for each passage input into the model. However, for the reranker mo\u2026",
+    "title": "ListConRanker: A Contrastive Text Reranker with Listwise Encoding"
+   },
+   {
+    "arxiv_id": "1412.6079",
+    "authors": [
+     "Fereshteh Sadeghi",
+     "Hamid Izadinia"
+    ],
+    "published": "2014-12-16",
+    "summary": "Word clouds and text visualization is one of the recent most popular and widely used types of visualizations. Despite the attractiveness and simplicity of producing word clouds, they do not provide a thorough visualization for the distribution of the underlying data. Therefore, it is important to redesign word clouds for improving their design choices and to be able to do further statistical anal\u2026",
+    "title": "Decoding the Text Encoding"
+   },
+   {
+    "arxiv_id": "2103.06413",
+    "authors": [
+     "Pengyu Cheng",
+     "Weituo Hao",
+     "Siyang Yuan",
+     "Shijing Si"
+    ],
+    "published": "2021-03-11",
+    "summary": "Pretrained text encoders, such as BERT, have been applied increasingly in various natural language processing (NLP) tasks, and have recently demonstrated significant performance gains. However, recent studies have demonstrated the existence of social bias in these pretrained NLP models. Although prior works have made progress on word-level debiasing, improved sentence-level fairness of pretrained\u2026",
+    "title": "FairFil: Contrastive Neural Debiasing Method for Pretrained Text Encoders"
+   },
+   {
+    "arxiv_id": "2203.03825",
+    "authors": [
+     "Zihan Wang",
+     "Peiyi Wang",
+     "Lianzhe Huang",
+     "Xin Sun"
+    ],
+    "published": "2022-03-08",
+    "summary": "Hierarchical text classification is a challenging subtask of multi-label classification due to its complex label hierarchy. Existing methods encode text and label hierarchy separately and mix their representations for classification, where the hierarchy remains unchanged for all input text. Instead of modeling them separately, in this work, we propose Hierarchy-guided Contrastive Learning (HGCLR)\u2026",
+    "title": "Incorporating Hierarchy into Text Encoder: a Contrastive Learning Approach for Hierarchical Text Classification"
+   },
+   {
+    "arxiv_id": "2305.14897",
+    "authors": [
+     "Amita Kamath",
+     "Jack Hessel",
+     "Kai-Wei Chang"
+    ],
+    "published": "2023-05-24",
+    "summary": "Performant vision-language (VL) models like CLIP represent captions using a single vector. How much information about language is lost in this bottleneck? We first curate CompPrompts, a set of increasingly compositional image captions that VL models should be able to capture (e.g., single object, to object+property, to multiple interacting objects). Then, we train text-only recovery probes that a\u2026",
+    "title": "Text encoders bottleneck compositionality in contrastive vision-language models"
    }
   ]
  },
@@ -1275,6 +1519,191 @@
    }
   ]
  },
+ "search_arxiv|chatbot classification loss reinforcement learning pair response|5": {
+  "results": [
+   {
+    "arxiv_id": "2607.18488",
+    "authors": [
+     "Elena Sorina Lupu",
+     "Patrick Spieler",
+     "Khurram Javed",
+     "Kris De Asis"
+    ],
+    "published": "2026-07-20",
+    "summary": "Reinforcement learning (RL) research has demonstrated success in both physical and simulated domains; however, the predominant methodology remains rooted in simulations. The predominance of simulations makes translating research to physical reality uncertain for both algorithms and researchers. We propose a physical platform that is designed to simplify the transition. In this paper, we present t\u2026",
+    "title": "The Open Ant: A Robot Platform for Reinforcement Learning Research"
+   },
+   {
+    "arxiv_id": "2602.12375",
+    "authors": [
+     "Abdul Wahab",
+     "Raksha Kumaraswamy",
+     "Martha White"
+    ],
+    "published": "2026-02-12",
+    "summary": "Optimistic value estimates provide one mechanism for directed exploration in reinforcement learning (RL). The agent acts greedily with respect to an estimate of the value plus what can be seen as a value bonus. The value bonus can be learned by estimating a value function on reward bonuses, propagating local uncertainties around rewards. However, this approach only increases the value bonus for a\u2026",
+    "title": "Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning"
+   },
+   {
+    "arxiv_id": "2206.13187",
+    "authors": [
+     "Dimitrios Chaskopoulos",
+     "Jonas Eilertsen H\u00e6gdahl",
+     "Petter Sagvold",
+     "Claire Trinquet"
+    ],
+    "published": "2022-06-27",
+    "summary": "Innovation is a key component in trying new solutions for the students to learn efficiently and in ways that correspond to their own experience, where chatbots are one of these new solutions. One of the main problem that chatbots face today is to mimic human language, where they try to find the best answer to an input, which is not how a human conversation usually works, rather taking into accoun\u2026",
+    "title": "Implementing a Chatbot Solution for Learning Management System"
+   },
+   {
+    "arxiv_id": "2507.02910",
+    "authors": [
+     "Geonwoo Cho",
+     "Jaegyun Im",
+     "Doyoon Kim",
+     "Sundong Kim"
+    ],
+    "published": "2025-06-24",
+    "summary": "Designing effective task sequences is crucial for curriculum reinforcement learning (CRL), where agents must gradually acquire skills by training on intermediate tasks. A key challenge in CRL is to identify tasks that promote exploration, yet are similar enough to support effective transfer. While recent approach suggests comparing tasks via their Structural Causal Models (SCMs), the method requi\u2026",
+    "title": "Causal-Paced Deep Reinforcement Learning"
+   },
+   {
+    "arxiv_id": "1807.05037",
+    "authors": [
+     "Chris Cundy",
+     "Daniel Filan"
+    ],
+    "published": "2018-07-13",
+    "summary": "We introduce a new generative model for human planning under the Bayesian Inverse Reinforcement Learning (BIRL) framework which takes into account the fact that humans often plan using hierarchical strategies. We describe the Bayesian Inverse Hierarchical RL (BIHRL) algorithm for inferring the values of hierarchical planners, and use an illustrative toy model to show that BIHRL retains accuracy w\u2026",
+    "title": "Exploring Hierarchy-Aware Inverse Reinforcement Learning"
+   }
+  ]
+ },
+ "search_arxiv|chatbot classification reinforcement learning pair response simple loss|5": {
+  "results": [
+   {
+    "arxiv_id": "2607.18488",
+    "authors": [
+     "Elena Sorina Lupu",
+     "Patrick Spieler",
+     "Khurram Javed",
+     "Kris De Asis"
+    ],
+    "published": "2026-07-20",
+    "summary": "Reinforcement learning (RL) research has demonstrated success in both physical and simulated domains; however, the predominant methodology remains rooted in simulations. The predominance of simulations makes translating research to physical reality uncertain for both algorithms and researchers. We propose a physical platform that is designed to simplify the transition. In this paper, we present t\u2026",
+    "title": "The Open Ant: A Robot Platform for Reinforcement Learning Research"
+   },
+   {
+    "arxiv_id": "2602.12375",
+    "authors": [
+     "Abdul Wahab",
+     "Raksha Kumaraswamy",
+     "Martha White"
+    ],
+    "published": "2026-02-12",
+    "summary": "Optimistic value estimates provide one mechanism for directed exploration in reinforcement learning (RL). The agent acts greedily with respect to an estimate of the value plus what can be seen as a value bonus. The value bonus can be learned by estimating a value function on reward bonuses, propagating local uncertainties around rewards. However, this approach only increases the value bonus for a\u2026",
+    "title": "Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning"
+   },
+   {
+    "arxiv_id": "2206.13187",
+    "authors": [
+     "Dimitrios Chaskopoulos",
+     "Jonas Eilertsen H\u00e6gdahl",
+     "Petter Sagvold",
+     "Claire Trinquet"
+    ],
+    "published": "2022-06-27",
+    "summary": "Innovation is a key component in trying new solutions for the students to learn efficiently and in ways that correspond to their own experience, where chatbots are one of these new solutions. One of the main problem that chatbots face today is to mimic human language, where they try to find the best answer to an input, which is not how a human conversation usually works, rather taking into accoun\u2026",
+    "title": "Implementing a Chatbot Solution for Learning Management System"
+   },
+   {
+    "arxiv_id": "1806.01265",
+    "authors": [
+     "Kavosh Asadi",
+     "Evan Cater",
+     "Dipendra Misra",
+     "Michael L. Littman"
+    ],
+    "published": "2018-06-01",
+    "summary": "Learning a generative model is a key component of model-based reinforcement learning. Though learning a good model in the tabular setting is a simple task, learning a useful model in the approximate setting is challenging. In this context, an important question is the loss function used for model learning as varying the loss function can have a remarkable impact on effectiveness of planning. Rece\u2026",
+    "title": "Equivalence Between Wasserstein and Value-Aware Loss for Model-based Reinforcement Learning"
+   },
+   {
+    "arxiv_id": "2506.09781",
+    "authors": [
+     "Chungpa Lee",
+     "Sehee Lim",
+     "Kibok Lee",
+     "Jy-yong Sohn"
+    ],
+    "published": "2025-06-11",
+    "summary": "Contrastive learning operates on a simple yet effective principle: Embeddings of positive pairs are pulled together, while those of negative pairs are pushed apart. In this paper, we propose a unified framework for understanding contrastive learning through the lens of cosine similarity, and present two key theoretical insights derived from this framework. First, in full-batch settings, we show t\u2026",
+    "title": "On the Similarities of Embeddings in Contrastive Learning"
+   }
+  ]
+ },
+ "search_arxiv|chatbot classification reinforcement learning pair response|5": {
+  "results": [
+   {
+    "arxiv_id": "2607.18488",
+    "authors": [
+     "Elena Sorina Lupu",
+     "Patrick Spieler",
+     "Khurram Javed",
+     "Kris De Asis"
+    ],
+    "published": "2026-07-20",
+    "summary": "Reinforcement learning (RL) research has demonstrated success in both physical and simulated domains; however, the predominant methodology remains rooted in simulations. The predominance of simulations makes translating research to physical reality uncertain for both algorithms and researchers. We propose a physical platform that is designed to simplify the transition. In this paper, we present t\u2026",
+    "title": "The Open Ant: A Robot Platform for Reinforcement Learning Research"
+   },
+   {
+    "arxiv_id": "2602.12375",
+    "authors": [
+     "Abdul Wahab",
+     "Raksha Kumaraswamy",
+     "Martha White"
+    ],
+    "published": "2026-02-12",
+    "summary": "Optimistic value estimates provide one mechanism for directed exploration in reinforcement learning (RL). The agent acts greedily with respect to an estimate of the value plus what can be seen as a value bonus. The value bonus can be learned by estimating a value function on reward bonuses, propagating local uncertainties around rewards. However, this approach only increases the value bonus for a\u2026",
+    "title": "Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning"
+   },
+   {
+    "arxiv_id": "2206.13187",
+    "authors": [
+     "Dimitrios Chaskopoulos",
+     "Jonas Eilertsen H\u00e6gdahl",
+     "Petter Sagvold",
+     "Claire Trinquet"
+    ],
+    "published": "2022-06-27",
+    "summary": "Innovation is a key component in trying new solutions for the students to learn efficiently and in ways that correspond to their own experience, where chatbots are one of these new solutions. One of the main problem that chatbots face today is to mimic human language, where they try to find the best answer to an input, which is not how a human conversation usually works, rather taking into accoun\u2026",
+    "title": "Implementing a Chatbot Solution for Learning Management System"
+   },
+   {
+    "arxiv_id": "2507.02910",
+    "authors": [
+     "Geonwoo Cho",
+     "Jaegyun Im",
+     "Doyoon Kim",
+     "Sundong Kim"
+    ],
+    "published": "2025-06-24",
+    "summary": "Designing effective task sequences is crucial for curriculum reinforcement learning (CRL), where agents must gradually acquire skills by training on intermediate tasks. A key challenge in CRL is to identify tasks that promote exploration, yet are similar enough to support effective transfer. While recent approach suggests comparing tasks via their Structural Causal Models (SCMs), the method requi\u2026",
+    "title": "Causal-Paced Deep Reinforcement Learning"
+   },
+   {
+    "arxiv_id": "1807.05037",
+    "authors": [
+     "Chris Cundy",
+     "Daniel Filan"
+    ],
+    "published": "2018-07-13",
+    "summary": "We introduce a new generative model for human planning under the Bayesian Inverse Reinforcement Learning (BIRL) framework which takes into account the fact that humans often plan using hierarchical strategies. We describe the Bayesian Inverse Hierarchical RL (BIHRL) algorithm for inferring the values of hierarchical planners, and use an illustrative toy model to show that BIHRL retains accuracy w\u2026",
+    "title": "Exploring Hierarchy-Aware Inverse Reinforcement Learning"
+   }
+  ]
+ },
  "search_arxiv|deepmind antarctic 500b parameters|5": {
   "results": [
    {
@@ -1718,6 +2147,123 @@
     "published": "2025-08-18",
     "summary": "Transformer neural networks are increasingly used for physics-based problems. In data-driven PDE surrogates, training samples from varying boundary and initial conditions can cause erratic losses and spiky gradients; in physics-informed neural networks (PINNs), stiff composite losses amplify this effect. We introduce Kourkoutas-Beta, an Adam-style optimizer where the fixed second-moment discount \u2026",
     "title": "Kourkoutas-Beta: A Sunspike-Driven Adam Optimizer with Desert Flair"
+   }
+  ]
+ },
+ "search_arxiv|fine-tuned gpt-3 demonstrations ppo 1.3b|5": {
+  "results": [
+   {
+    "arxiv_id": "2406.09900",
+    "authors": [
+     "Jie Wu",
+     "Yufeng Zhu",
+     "Lei Shen",
+     "Xuqing Lu"
+    ],
+    "published": "2024-06-14",
+    "summary": "Recently developed large language models (LLMs) such as ChatGPT, Claude, and Llama have demonstrated impressive abilities, and even surpass human-level performance in several tasks. Despite their success, the resource-intensive demands of these models, requiring significant computational power for both training and inference, limit their deployment to high-performance servers. Additionally, the e\u2026",
+    "title": "GEB-1.3B: Open Lightweight Large Language Model"
+   },
+   {
+    "arxiv_id": "2605.29400",
+    "authors": [
+     "Rahul Bissa",
+     "Abhishek Vyas",
+     "Yash Jain"
+    ],
+    "published": "2026-05-28",
+    "summary": "We benchmark three supervised fine-tuned models against frontier zero-shot baselines on a 661-row held-out slice of PiSAR (Persona, intent, Screen, Action, Rationale), a 12,929-tuple corpus of screen-anchored behavioural rationales curated from public app-store reviews, Pew American Trends Panel demographics, and the OPeRA shopper traces. Every model, frontier or fine-tuned, is evaluated on the s\u2026",
+    "title": "Architecture-Sensitive Supervised Fine-Tuning for Screen-Conditioned Action Prediction: A PiSAR Benchmark"
+   },
+   {
+    "arxiv_id": "2307.16382",
+    "authors": [
+     "Albert Yu Sun",
+     "Eliott Zemour",
+     "Arushi Saxena",
+     "Udith Vaidyanathan"
+    ],
+    "published": "2023-07-31",
+    "summary": "Machine learning practitioners often fine-tune generative pre-trained models like GPT-3 to improve model performance at specific tasks. Previous works, however, suggest that fine-tuned machine learning models memorize and emit sensitive information from the original fine-tuning dataset. Companies such as OpenAI offer fine-tuning services for their models, but no prior work has conducted a memoriz\u2026",
+    "title": "Does fine-tuning GPT-3 with the OpenAI API leak personally-identifiable information?"
+   },
+   {
+    "arxiv_id": "2506.06323",
+    "authors": [
+     "Abdullah Burkan Bereketoglu"
+    ],
+    "published": "2025-05-29",
+    "summary": "Model-free and reinforcement learning-based adaptive filtering methods are gaining traction for denoising in dynamic, non-stationary environments such as wireless signal channels, biomedical monitoring, and sensor networks. Traditional filters such as LMS, RLS, Wiener, and Kalman are often limited by assumptions of stationarity, the need for exact noise statistics, or fragile parameter tuning. Th\u2026",
+    "title": "Composite Reward Design in PPO-Driven Adaptive Filtering"
+   },
+   {
+    "arxiv_id": "2602.06370",
+    "authors": [
+     "Alberto Andres Valdes Gonzalez"
+    ],
+    "published": "2026-02-06",
+    "summary": "Large language models (LLMs) such as GPT-4o and Claude Sonnet 4.5 have demonstrated strong capabilities in open-ended reasoning and generative language tasks, leading to their widespread adoption across a broad range of NLP applications. However, for structured text classification problems with fixed label spaces, model selection is often driven by predictive performance alone, overlooking operat\u2026",
+    "title": "Cost-Aware Model Selection for Text Classification: Multi-Objective Trade-offs Between Fine-Tuned Encoders and LLM Prompting in Production"
+   }
+  ]
+ },
+ "search_arxiv|fine-tuned gpt-3 labeler demonstrations ppo 1.3b|5": {
+  "results": [
+   {
+    "arxiv_id": "2406.09900",
+    "authors": [
+     "Jie Wu",
+     "Yufeng Zhu",
+     "Lei Shen",
+     "Xuqing Lu"
+    ],
+    "published": "2024-06-14",
+    "summary": "Recently developed large language models (LLMs) such as ChatGPT, Claude, and Llama have demonstrated impressive abilities, and even surpass human-level performance in several tasks. Despite their success, the resource-intensive demands of these models, requiring significant computational power for both training and inference, limit their deployment to high-performance servers. Additionally, the e\u2026",
+    "title": "GEB-1.3B: Open Lightweight Large Language Model"
+   },
+   {
+    "arxiv_id": "2605.29400",
+    "authors": [
+     "Rahul Bissa",
+     "Abhishek Vyas",
+     "Yash Jain"
+    ],
+    "published": "2026-05-28",
+    "summary": "We benchmark three supervised fine-tuned models against frontier zero-shot baselines on a 661-row held-out slice of PiSAR (Persona, intent, Screen, Action, Rationale), a 12,929-tuple corpus of screen-anchored behavioural rationales curated from public app-store reviews, Pew American Trends Panel demographics, and the OPeRA shopper traces. Every model, frontier or fine-tuned, is evaluated on the s\u2026",
+    "title": "Architecture-Sensitive Supervised Fine-Tuning for Screen-Conditioned Action Prediction: A PiSAR Benchmark"
+   },
+   {
+    "arxiv_id": "2307.16382",
+    "authors": [
+     "Albert Yu Sun",
+     "Eliott Zemour",
+     "Arushi Saxena",
+     "Udith Vaidyanathan"
+    ],
+    "published": "2023-07-31",
+    "summary": "Machine learning practitioners often fine-tune generative pre-trained models like GPT-3 to improve model performance at specific tasks. Previous works, however, suggest that fine-tuned machine learning models memorize and emit sensitive information from the original fine-tuning dataset. Companies such as OpenAI offer fine-tuning services for their models, but no prior work has conducted a memoriz\u2026",
+    "title": "Does fine-tuning GPT-3 with the OpenAI API leak personally-identifiable information?"
+   },
+   {
+    "arxiv_id": "2506.06323",
+    "authors": [
+     "Abdullah Burkan Bereketoglu"
+    ],
+    "published": "2025-05-29",
+    "summary": "Model-free and reinforcement learning-based adaptive filtering methods are gaining traction for denoising in dynamic, non-stationary environments such as wireless signal channels, biomedical monitoring, and sensor networks. Traditional filters such as LMS, RLS, Wiener, and Kalman are often limited by assumptions of stationarity, the need for exact noise statistics, or fragile parameter tuning. Th\u2026",
+    "title": "Composite Reward Design in PPO-Driven Adaptive Filtering"
+   },
+   {
+    "arxiv_id": "2108.13487",
+    "authors": [
+     "Shuohang Wang",
+     "Yang Liu",
+     "Yichong Xu",
+     "Chenguang Zhu"
+    ],
+    "published": "2021-08-30",
+    "summary": "Data annotation is a time-consuming and labor-intensive process for many NLP tasks. Although there exist various methods to produce pseudo data labels, they are often task-specific and require a decent amount of labeled data to start with. Recently, the immense language model GPT-3 with 175 billion parameters has achieved tremendous improvement across many few-shot learning tasks. In this paper, \u2026",
+    "title": "Want To Reduce Labeling Cost? GPT-3 Can Help"
    }
   ]
  },
@@ -3329,6 +3875,65 @@
     "published": "2020-07-16",
     "summary": "In natural language processing (NLP), the \"Transformer\" architecture was proposed as the first transduction model replying entirely on self-attention mechanisms without using sequence-aligned recurrent neural networks (RNNs) or convolution, and it achieved significant improvements for sequence to sequence tasks. The introduced intensive computation and storage of these pre-trained language repres\u2026",
     "title": "FTRANS: Energy-Efficient Acceleration of Transformers using FPGA"
+   }
+  ]
+ },
+ "search_arxiv|resnet identity shortcut connections|5": {
+  "results": [
+   {
+    "arxiv_id": "1611.01260",
+    "authors": [
+     "Pedro H. P. Savarese",
+     "Leonardo O. Mazza",
+     "Daniel R. Figueiredo"
+    ],
+    "published": "2016-11-04",
+    "summary": "We propose a new layer design by adding a linear gating mechanism to shortcut connections. By using a scalar parameter to control each gate, we provide a way to learn identity mappings by optimizing only one parameter. We build upon the motivation behind Residual Networks, where a layer is reformulated in order to make learning identity mappings less problematic to the optimizer. The augmentation\u2026",
+    "title": "Learning Identity Mappings with Residual Gates"
+   },
+   {
+    "arxiv_id": "1707.08866",
+    "authors": [
+     "Yi Yao Huang",
+     "William Yang Wang"
+    ],
+    "published": "2017-07-27",
+    "summary": "Deep residual learning (ResNet) is a new method for training very deep neural networks using identity map-ping for shortcut connections. ResNet has won the ImageNet ILSVRC 2015 classification task, and achieved state-of-the-art performances in many computer vision tasks. However, the effect of residual learning on noisy natural language processing tasks is still not well understood. In this paper\u2026",
+    "title": "Deep Residual Learning for Weakly-Supervised Relation Extraction"
+   },
+   {
+    "arxiv_id": "1806.00145",
+    "authors": [
+     "Chris Hettinger",
+     "Tanner Christensen",
+     "Jeffrey Humpherys",
+     "Tyler J. Jarvis"
+    ],
+    "published": "2018-06-01",
+    "summary": "Due to the success of residual networks (resnets) and related architectures, shortcut connections have quickly become standard tools for building convolutional neural networks. The explanations in the literature for the apparent effectiveness of shortcuts are varied and often contradictory. We hypothesize that shortcuts work primarily because they act as linear counterparts to nonlinear layers. W\u2026",
+    "title": "Tandem Blocks in Deep Convolutional Neural Networks"
+   },
+   {
+    "arxiv_id": "1811.06878",
+    "authors": [
+     "Jung HyoungHo",
+     "Lee Ryong",
+     "Lee Sanghwan",
+     "Hwang Wonjun"
+    ],
+    "published": "2018-11-16",
+    "summary": "In visual recognition, the key to the performance improvement of ResNet is the success in establishing the stack of deep sequential convolutional layers using identical mapping by a shortcut connection. It results in multiple paths of data flow under a network and the paths are merged with the equal weights. However, it is questionable whether it is correct to use the fixed and predefined weights\u2026",
+    "title": "Residual Convolutional Neural Network Revisited with Active Weighted Mapping"
+   },
+   {
+    "arxiv_id": "2605.30362",
+    "authors": [
+     "Jianfang Wu",
+     "Junsong Wang"
+    ],
+    "published": "2026-05-15",
+    "summary": "Spiking neural networks (SNNs) hold promise for demonstrating superior learning and representation capabilities in deep models. Given the tremendous success of ResNet in deep learning, it would naturally follow to train deep SNNs with residual learning. However, existing residual structures for constructing deep SNNs still present challenges of spike redundancy or information loss, as well as red\u2026",
+    "title": "XOResNet: Exclusive-OR Meta-Residuals Facilitate Deep Spiking Neural Networks Learning"
    }
   ]
  },

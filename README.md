@@ -1,15 +1,51 @@
 # paper-agent
 
-A small tool-calling research agent (arXiv + Semantic Scholar) with a labelled eval harness. It talks to **any OpenAI-compatible endpoint**, so you can point it at a single vLLM server, your `vllm-prefix-router`, or Ollama for local dev.
+A small research agent that answers questions about ML papers by searching arXiv, plus an eval harness that measures whether it finds and cites the right paper.
 
-Why it exists: it is a realistic workload for a prefix-cache-aware router. Every request shares the same system prompt and tool schemas, then diverges. Running the same eval against the router vs. round-robin gives an application-level comparison (task accuracy plus latency), not just a synthetic benchmark.
+It is a plain tool-calling loop on the OpenAI SDK and works with any OpenAI-compatible endpoint (vLLM, Ollama, or the [vllm-prefix-router](https://github.com/akshitha-nagaraj/vllm-prefix-router)).
 
-## Status (work in progress)
+## Status
 
-- The agent runs against the real arXiv API and a local model (Qwen2.5-7B-Instruct, 4-bit Q4_K_M, through Ollama). Semantic Scholar is used only when `S2_API_KEY` is set.
-- The eval set is 45 questions in 4 groups (famous, paraphrased, recent, no-answer), split into dev (25) and test (20). Every expected arXiv ID was checked against the arXiv API. See `eval/build/build_dataset.py`.
-- Baseline runs of the original agent and of a closed-book baseline (same model, no tools) are in `results/runs/before-*`. A search fix is being developed on the dev split only. The test split is run once at the end.
-- No final numbers yet. The question set is small, so one question is 4 to 7 percentage points depending on the split.
+Work in progress. Baseline runs are done and a search fix is being developed on the dev split. The test split is run once, at the end, and reported separately. There are no final numbers yet.
+
+## How the agent works
+
+1. The model turns the question into a few keywords and calls `search_arxiv`.
+2. It can search again with different keywords, or call `search_arxiv_titles`, which searches paper titles only. Title search ranks a known paper much higher when the query contains words from its title.
+3. When the model answers, the first paper it cites is checked before the answer is accepted. If no search returned that ID, the answer is sent back. Otherwise the model gets a separate yes or no question comparing the question with the paper's title and abstract, and a NO sends the answer back with a note to keep looking. After two rejections the answer is accepted as it is.
+4. A search the model already ran is not run again. The model is told to use different keywords instead.
+5. After 6 steps the loop asks for a final answer with no tools offered. (Sending `tool_choice="none"` is not enough, because Ollama ignores it.)
+
+Other choices that affect the model's behaviour
+
+- Temperature 0.
+- Tool results are capped at 2000 characters. Whole results are dropped from the end, so the model always sees valid JSON. This keeps a full session inside a 4096-token context.
+- Tool failures come back to the model as an error message rather than ending the session. Rate-limited and failed requests are retried with backoff first, and arXiv requests are spaced 3 seconds apart, as arXiv's API terms ask.
+
+## Eval
+
+The question set (`eval/dataset_v1.jsonl`, built by `eval/build/build_dataset.py`) has 45 questions in four groups.
+
+| group | n | what it tests |
+|---|---|---|
+| famous | 15 | well-known papers, asked by description |
+| paraphrased | 10 | well-known papers, described without any words from the title |
+| recent | 10 | 2025 papers, published after the model was trained |
+| no-answer | 10 | invented papers that do not exist, where the right answer is to say so |
+
+Every expected arXiv ID was checked against the arXiv API. The recent questions were written from the papers' abstracts, which arXiv's search indexes, so word overlap makes them easier to retrieve than a real user's question would be.
+
+The set is split into dev (25) and test (20). The agent is changed using the dev split only. The set is small, so one question moves a score by 4 to 7 percentage points.
+
+Metrics, reported separately for each group
+
+- **correct citation** means the answer cites the expected paper.
+- **retrieval hit** means the expected paper appeared in some search result. Comparing it with correct citation separates search failures from answer failures.
+- **cited an ID no search returned** means the ID came from the model, not from a search.
+- **real but wrong paper cited** means the answer cites a real arXiv paper that is not the expected one. In practice this is how a 7B model hallucinates. Almost every plausible arXiv ID belongs to some real paper, so checking whether cited IDs exist catches almost nothing.
+- **abstained** applies to no-answer questions and means the answer says no matching paper exists. These are labelled by hand (`results/labels/no_answer.json`), because a good abstention may still list the closest papers with their IDs.
+
+A closed-book baseline (`--closed-book`, same model, no tools) shows what the model knows without searching.
 
 ## Run
 
@@ -17,68 +53,34 @@ Why it exists: it is a realistic workload for a prefix-cache-aware router. Every
 pip install -r requirements-dev.txt
 pytest -q
 
-export LLM_BASE_URL=http://localhost:8000/v1   # vLLM server, router, or Ollama (http://localhost:11434/v1)
-export LLM_MODEL=<model name the endpoint serves>
+export LLM_BASE_URL=http://localhost:11434/v1   # any OpenAI-compatible endpoint
+export LLM_MODEL=qwen2.5:7b-instruct
 export LLM_API_KEY=EMPTY
-# optional: S2_API_KEY=...  (Semantic Scholar rate-limits unauthenticated requests hard)
 
 uvicorn app.main:app --port 8080
 curl -s localhost:8080/ask -H 'content-type: application/json' \
   -d '{"question": "Which paper introduced PagedAttention?"}' | jq
 ```
 
-Config env vars: `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, `MAX_STEPS` (6), `TEMPERATURE` (0), `HTTP_TIMEOUT`, `LLM_TIMEOUT`, `S2_API_KEY`.
-
-## Eval
+To run the eval
 
 ```bash
-python -m eval.run_eval --tag baseline                    # one question at a time
-python -m eval.run_eval --tag router-c8 --concurrency 8   # 8 concurrent agent sessions
+python -m eval.run_eval --split dev --tag my-run
+python -m eval.run_eval --split dev --tag my-run-closed-book --closed-book
+python -m eval.score eval/results/my-run.json
 ```
 
-Writes `eval/results/<tag>.json` (per-question records) and `<tag>.md` (summary table). Two metrics are kept separate on purpose:
+The test split also needs `--final`, so it is not run by accident.
 
-- **retrieval hit**: the expected paper appeared in a tool result (did search work?)
-- **citation hit**: the expected paper is cited in the final answer (did the model use it correctly?)
-
-### Using it as a router benchmark
-
-1. Run `--concurrency 8` (or higher) against the router, then against round-robin, same model and dataset, different `--tag`.
-2. Compare latency p50/p95 and wall time. Accuracy should match; if it does not, that is a finding too.
-3. **Grow the shared prefix first.** The system prompt here is only a few hundred tokens, so prefix caching will barely matter. Your router's gains showed up once prompts outgrew one replica's cache. Add few-shot examples and longer tool documentation until the shared prefix is a few thousand tokens.
+Search results change from run to run. Set `TOOL_CACHE=eval/cassette.json` to record each search result the first time it is seen and reuse it after that, so two runs see the same results for the same query. `TOOL_CACHE_MODE=replay` serves recorded results only.
 
 ## Layout
 
 ```
-app/tools.py      arXiv + Semantic Scholar clients, tool schemas, dispatch (never raises)
-app/agent.py      tool-calling loop, step budget, structured logs, result object
-app/main.py       FastAPI: POST /ask, GET /healthz
-eval/             dataset.jsonl, run_eval.py
-tests/            offline: mocked LLM, mocked HTTP (respx)
+app/agent.py      tool-calling loop, answer check, step budget
+app/tools.py      arXiv search, retries, rate limiting
+app/main.py       FastAPI with POST /ask
+eval/             dataset, dataset builder, run_eval.py, score.py
+results/          kept runs and hand labels
+tests/            offline tests with a mocked model and mocked HTTP
 ```
-
-Design notes:
-- Plain OpenAI SDK loop, no LangChain: fewer moving parts, and every step of the loop is visible in one file.
-- Tool failures come back to the model as `{"error": ...}` instead of raising, so one flaky API call does not kill a session.
-- When the step budget runs out the loop asks for a final answer with no tools offered and records `stopped_reason: "max_steps"`. Sending `tool_choice="none"` instead does not work on every server (Ollama ignores it).
-- Logs are one JSON object per line (`agent.start`, `tool.call`, `agent.done`) with a request id.
-
-## Repeatable runs: record and replay tool results
-
-Live arXiv / Semantic Scholar calls vary run to run (latency, rate limits, ranking), which buries any
-difference between routers or models. Record each tool result once, then replay it:
-
-    TOOL_CACHE=eval/cassette.json TOOL_CACHE_MODE=record python -m eval.run_eval --tag record
-    TOOL_CACHE=eval/cassette.json TOOL_CACHE_MODE=replay python -m eval.run_eval --tag cache-aware
-
-- `record` saves each (tool, query, count) result the first time it is seen. Errors are never saved.
-- `replay` serves only saved results. A query that was never recorded returns an error to the model and is
-  counted as a **miss**. The results file prints hits, misses and live calls. If misses are not near zero,
-  the model is asking different questions under different routers, so the runs are not comparable.
-- Replay removes tool latency from the measurement, which is the point when comparing routers, but it also
-  means latency numbers no longer describe a real deployment.
-- Set `TOOL_CACHE` on the API server too if you want `/ask` to use the same recording.
-
-Tool results are capped at `MAX_TOOL_CHARS` (default 2000, about 500 tokens). When a result is too long the
-last results are dropped whole, so the model always sees valid JSON with complete records. Six steps of tool
-output then fit a 4096-token context. Raise it together with `--max-model-len` on the vLLM side.
